@@ -13,7 +13,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",
-    "test": "node --test tests/",
+    "test": "node --test \"tests/*.test.mjs\"",
     "releases:update": "node scripts/update-releases.mjs",
     "providers:import": "node scripts/import-providers.mjs",
     "check:seo": "node scripts/check-seo.mjs",
