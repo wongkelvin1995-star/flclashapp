@@ -1,0 +1,522 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import { SITE, UPSTREAM } from '@/config/site';
+import { breadcrumbsFor, staticPage } from '@/lib/pages';
+import { articleSchema, breadcrumbSchema, faqSchema, webPageSchema } from '@/lib/schema';
+import { formatDate } from '@/lib/releases';
+import { PROVIDERS_PATH, SPONSORED_REL, providers, providersDate, type Provider } from '@/lib/providers';
+
+const page = staticPage(PROVIDERS_PATH);
+const crumbs = breadcrumbsFor(page);
+
+const byName = (n: string): Provider => {
+  const p = providers.find((x) => x.name === n);
+  if (!p) throw new Error(`资料中没有「${n}」`);
+  return p;
+};
+
+// 可以直接由字段算出的结论，随资料更新自动变化
+const cheapest = [...providers].sort((a, b) => Number(a.minMonthly.price) - Number(b.minMonthly.price)).slice(0, 3);
+const cheapestYear = [...providers].sort((a, b) => Number(a.minYearly.price) - Number(b.minYearly.price)).slice(0, 3);
+const protocols = [...new Set(providers.flatMap((p) => p.protocol.match(/VLESS|Shadowsocks|Trojan|Hysteria2/g) ?? []))];
+const biggest = providers
+  .flatMap((p) => p.plans.map((plan) => ({ p, plan })))
+  .sort((a, b) => b.plan.dataGB - a.plan.dataGB)
+  .slice(0, 3);
+
+const needs: { need: string; picks: { p: Provider; why: string }[] }[] = [
+  { need: '先花最少的钱试一个月', picks: cheapest.map((p) => ({ p, why: `月付 ¥${p.minMonthly.price}，${p.minMonthly.data}` })) },
+  { need: '用得少，想按年付最省钱', picks: cheapestYear.map((p) => ({ p, why: `年付 ¥${p.minYearly.price}，每月 ${p.minYearly.data}` })) },
+  { need: '每月流量特别大', picks: biggest.map(({ p, plan }) => ({ p, why: `${plan.data}，月付 ¥${plan.monthly}` })) },
+  {
+    need: '需要五个常用地区以外的节点',
+    picks: [
+      { p: byName('飞猫云'), why: '韩国、东南亚、欧洲等' },
+      { p: byName('光速云'), why: '马来西亚、欧洲、土耳其、巴西等' },
+      { p: byName('唯兔云'), why: '马来西亚、欧洲' },
+    ],
+  },
+  {
+    need: '用量不固定，想买不过期的流量',
+    picks: [
+      { p: byName('Sogo云'), why: '四种不限时流量包' },
+      { p: byName('星岛梦'), why: '1 TB 永久包 ¥600' },
+      { p: byName('光速云'), why: '247 GB 永久套餐 ¥147' },
+    ],
+  },
+  { need: '在意退款', picks: [{ p: byName('隐形人'), why: '资料写明支持不满意退款，以条款为准' }] },
+];
+
+const faq = [
+  {
+    q: 'FLClash 用哪个机场好？',
+    a: 'FLClash 没有官方指定的机场，只要服务能提供 Clash 格式的订阅就可以导入。选择时先看自己每月用多少流量、常用哪些地区，再看退款规则和付款方式。拿不准时先买最低一档的月付。',
+  },
+  {
+    q: '这份机场排名是公认的吗？',
+    a: '不是。排序由站长根据自己整理的资料决定，页面含推广链接，也没有经过测速或第三方评选。它适合用来缩小选择范围，不适合当作质量结论。',
+  },
+  {
+    q: '买了机场，为什么在用户中心找不到订阅链接？',
+    a: '这份名单里的服务都以自家客户端为主，第三方客户端需要联系客服。购买后告诉客服你要在 FLClash（Clash 格式）中使用，请对方提供订阅链接或开通第三方客户端。',
+  },
+  {
+    q: '这些机场的订阅在 FLClash 里实测过吗？',
+    a: '没有逐家实测。资料标注这些服务支持导入 Clash 类客户端，所用协议也都在 FlClash 现用内核 Concord 的支持列表内，但具体节点能否使用，要以你导入后的结果为准。',
+  },
+  {
+    q: '第一次买机场，选月付还是年付？',
+    a: '建议先买月付。名单中不少服务是 2026 年才上线的，多数退款条件要问客服，有的不支持退款。先用一个月，在晚上高峰时段多试几次，满意后再考虑长周期。',
+  },
+  {
+    q: '优惠码填了没有效果怎么办？',
+    a: '先核对适用范围：有的只用于入门档，有的不能用于月付或年付小包，还有的只限新用户首单。以结算页显示的实付金额为准，没有变化就先不要付款，问过客服再说。',
+  },
+];
+
+const schemas = [webPageSchema(page), breadcrumbSchema(crumbs), articleSchema(page), faqSchema(faq)];
+const toc = [
+  ['rank', '年度排名总表'],
+  ['list', '逐家介绍'],
+  ['needs', '按需求选'],
+  ['import', '怎么导入 FLClash'],
+  ['method', '排名怎么来的'],
+  ['before', '付款前确认什么'],
+  ['faq', '常见问题'],
+];
+const stats = [
+  { k: '收录机场', v: `${providers.length} 家`, d: '资料均标注可导入 Clash' },
+  { k: '最低月付', v: `¥${cheapest[0]!.minMonthly.price}`, d: `${cheapest[0]!.name}，每月 ${cheapest[0]!.minMonthly.data}` },
+  { k: '最低年付', v: `¥${cheapestYear[0]!.minYearly.price}`, d: `${cheapestYear[0]!.name}，每月 ${cheapestYear[0]!.minYearly.data}` },
+  { k: '涉及协议', v: `${protocols.length} 种`, d: protocols.join('、') },
+];
+---
+
+<BaseLayout title={page.title} description={page.description} path={page.path} ogType="article" schemas={schemas} published={page.published} updated={page.updated}>
+  <div class="container doc-shell">
+    <Breadcrumbs crumbs={crumbs} />
+    <header class="page-head">
+      <h1>{page.h1}</h1>
+      <p class="lede">
+        FLClash 本身不带节点，要先有一份 Clash 格式的订阅才能联网。这里按站长的推荐顺序列出 {providers.length} 家机场，每家都写明最低月付、最低年付、线路、协议和需要注意的地方，方便你直接对比。
+      </p>
+      <p class="notice">
+        <strong>推广说明：</strong>本页所有“官网”链接都是推广链接，你通过它们购买，站长可能获得佣金。排序由站长决定，不是行业公认排名，也不是实测成绩，与 FlClash 上游项目无关。
+      </p>
+    </header>
+
+    <dl class="stats">
+      {stats.map((s) => <div><dt>{s.k}</dt><dd><strong>{s.v}</strong><span>{s.d}</span></dd></div>)}
+    </dl>
+
+    <nav class="jump" aria-label="本页目录">
+      <ul>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+    </nav>
+
+    <section aria-labelledby="rank">
+      <h2 id="rank">2026–2027 年度机场排名总表</h2>
+      <p>
+        资料日期 {providersDate}，页面更新 <time datetime={page.updated.toISOString()}>{formatDate(page.updated)}</time>。价格是未计优惠码的原价，不含限时套餐；最低年付多为流量较小的年付小包。点机场名看详细介绍。
+      </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="机场排名总表，可横向滚动">
+        <table class="cmp">
+          <thead>
+            <tr><th scope="col">排名</th><th scope="col">机场</th><th scope="col">最低月付</th><th scope="col">最低年付</th><th scope="col">线路</th><th scope="col">协议</th><th scope="col">节点</th><th scope="col">成立时间</th><th scope="col" class="go">官网（推广）</th></tr>
+          </thead>
+          <tbody>
+            {
+              providers.map((p) => (
+                <tr>
+                  <td><span class="rank">{p.rank}</span></td>
+                  <th scope="row"><a href={`#${p.slug}`}>{p.name}</a></th>
+                  <td><strong>¥{p.minMonthly.price}</strong><small>{p.minMonthly.data}/月</small></td>
+                  <td><strong>¥{p.minYearly.price}</strong><small>{p.minYearly.data}/月</small></td>
+                  <td>{p.lineShort}</td>
+                  <td>{p.protocol}</td>
+                  <td>{p.nodeCount}</td>
+                  <td>{p.founded}</td>
+                  <td class="go"><a class="go-btn" href={p.url} rel={SPONSORED_REL}><span class="visually-hidden">{p.name}</span>官网 ↗</a></td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="wide" aria-labelledby="list">
+      <h2 id="list">{providers.length} 家机场逐家介绍</h2>
+      <p>每张卡片先看价格和线路，展开后有完整套餐、流量包、优惠码范围和付款方式。</p>
+      {
+        providers.map((p) => (
+          <article class="card provider" id={p.slug}>
+            <header>
+              <span class="rank big">{p.rank}</span>
+              <div>
+                <h3>{p.name}</h3>
+                <p class="en">{p.nameEn} · 成立于 {p.founded}</p>
+              </div>
+              <a class="btn btn-secondary" href={p.url} rel={SPONSORED_REL}>前往官网（推广）</a>
+            </header>
+
+            <dl class="facts">
+              <div class="price"><dt>最低月付</dt><dd><strong>¥{p.minMonthly.price}</strong><span>{p.minMonthly.plan}，{p.minMonthly.data}/月</span></dd></div>
+              <div class="price"><dt>最低年付</dt><dd><strong>¥{p.minYearly.price}</strong><span>{p.minYearly.plan}，{p.minYearly.data}/月</span></dd></div>
+              <div><dt>线路</dt><dd><b>{p.lineShort}</b></dd></div>
+              <div><dt>协议</dt><dd><b>{p.protocol}</b></dd></div>
+            </dl>
+
+            <p>{p.intro}</p>
+            <ul class="notes">
+              <li><strong>推荐理由：</strong>{p.take}</li>
+              <li><strong>需要注意：</strong>{p.caution}</li>
+            </ul>
+
+            <dl class="rows">
+              <div><dt>节点</dt><dd>{p.nodeCount}。{p.nodes ?? p.regions}</dd></div>
+              <div><dt>优惠码</dt><dd><code>{p.coupon.code}</code>，{p.coupon.discount}。适用：{p.coupon.applies}</dd></div>
+              <div><dt>退款</dt><dd>{p.refund}</dd></div>
+              <div><dt>在 FLClash 中使用</dt><dd>{p.subscription}</dd></div>
+            </dl>
+
+            <details>
+              <summary>查看{p.name}的完整套餐与规则</summary>
+              <div class="table-wrap" tabindex="0" role="region" aria-label={`${p.name}套餐价格`}>
+                <table>
+                  <thead><tr><th scope="col">套餐</th><th scope="col">每月流量</th><th scope="col">月付</th><th scope="col">年付</th></tr></thead>
+                  <tbody>
+                    {p.plans.map((x) => (
+                      <tr><th scope="row">{x.name}{x.limited && '（限时）'}</th><td>{x.data}</td><td>¥{x.monthly}</td><td>{x.yearly ? `¥${x.yearly}` : '—'}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <dl class="rows">
+                {p.yearlySmall.length > 0 && <div><dt>年付小包</dt><dd>{p.yearlySmall.join('；')}</dd></div>}
+                {p.dataPacks.length > 0 && <div><dt>不限时流量包</dt><dd>{p.dataPacks.join('；')}</dd></div>}
+                <div><dt>线路说明</dt><dd>{p.line}</dd></div>
+                <div><dt>倍率</dt><dd>{p.rate}</dd></div>
+                {(p.coupon.excludes || p.coupon.limit) && <div><dt>优惠码限制</dt><dd>{[p.coupon.excludes && `不适用：${p.coupon.excludes}`, p.coupon.limit].filter(Boolean).join('；')}</dd></div>}
+                <div><dt>试用</dt><dd>{p.trial}</dd></div>
+                <div><dt>付款</dt><dd>{p.payment}</dd></div>
+                <div><dt>客服</dt><dd>{p.support}{p.supportHours && `（${p.supportHours}）`}</dd></div>
+                <div><dt>设备与系统</dt><dd>{p.devices}；{p.systems}</dd></div>
+                <div><dt>资料核对</dt><dd>{p.verifiedAt}</dd></div>
+              </dl>
+            </details>
+          </article>
+        ))
+      }
+    </section>
+
+    <section aria-labelledby="needs">
+      <h2 id="needs">按需求选</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="按需求选择机场">
+        <table>
+          <thead><tr><th scope="col">你的需求</th><th scope="col">可以先看</th></tr></thead>
+          <tbody>
+            {
+              needs.map((n) => (
+                <tr>
+                  <th scope="row">{n.need}</th>
+                  <td>
+                    <ul class="plain">
+                      {n.picks.map(({ p, why }) => <li><a href={`#${p.slug}`}>{p.name}</a>：{why}</li>)}
+                    </ul>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="import">
+      <h2 id="import">机场订阅怎么导入 FLClash</h2>
+      <p>这 {providers.length} 家有一个共同点：<strong>订阅链接不会直接给你，要先联系客服。</strong>付款前先算上这一步，尤其是客服只走工单的服务。</p>
+      <ol>
+        <li>购买套餐后，通过在线客服或工单说明：“我要在 FLClash 里使用，需要 Clash 格式的订阅链接。”</li>
+        <li>打开 FLClash 的“配置”页，点“添加配置”，选择“URL”，粘贴链接。</li>
+        <li>选中这份配置，在“代理”页做一次延迟测试，再回仪表盘启动。</li>
+        <li>节点比预期少或提示配置错误时，按<a href="/troubleshooting/import-failed/">订阅导入失败的检查方法</a>排查。</li>
+      </ol>
+      <p>
+        名单里的 {protocols.join('、')} 都在 <a href={UPSTREAM.concord} rel="noopener">FlClash 现用内核 Concord</a> 的支持列表内。详细步骤见<a href="/guide/import/">导入订阅链接与配置文件</a>。订阅链接等同于账号凭据，不要发给别人。
+      </p>
+      <p>简单解释两个常见词：<strong>IEPL 和 IPLC</strong> 都是跨境专线，数据不走公共的国际出口；<strong>中转</strong>是先接入国内服务器再转发出境，价格通常更低。</p>
+    </section>
+
+    <section aria-labelledby="method">
+      <h2 id="method">这份排名怎么来的</h2>
+      <ul>
+        <li><strong>谁排的：</strong>名次由站长决定，不是行业评选，也不是用户投票。</li>
+        <li><strong>依据什么：</strong>站长整理的品牌资料，核对时间为 2026 年 12 月，包括价格、流量、线路、优惠码、退款和付款方式。</li>
+        <li><strong>没有做什么：</strong>没有逐家下单，没有测速，也没有核实各家的实际运营主体。“IEPL”“IPLC”等线路说法来自资料，本站未独立验证。</li>
+      </ul>
+      <p>如果几家的条件对你来说差不多，优先看退款规则和成立时间，比看名次更有用。</p>
+    </section>
+
+    <section aria-labelledby="before">
+      <h2 id="before">付款前确认什么</h2>
+      <ul>
+        <li><strong>先买月付。</strong>长周期折扣再大，服务中断或退款遇阻时损失也更大。</li>
+        <li><strong>先问退款。</strong>写着“以客服答复为准”的，把答复截图留好。</li>
+        <li><strong>先问订阅链接。</strong>确认你要买的那一档可以在 FLClash 中使用，再付款。</li>
+        <li><strong>核对结算页。</strong>价格和优惠可能已经变化，以结算页显示的金额为准。</li>
+        <li><strong>不要在不加密的页面输入密码等信息。</strong>服务运营者能看到你的连接元数据。</li>
+        <li><strong>了解当地法规。</strong>请自行确认并遵守所在地关于网络服务的规定。</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">常见问题</h2>
+      <div class="faq">
+        {faq.map((f) => <details><summary><h3>{f.q}</h3></summary><p>{f.a}</p></details>)}
+      </div>
+    </section>
+
+    <section class="doc-sources" aria-labelledby="sources">
+      <h2 id="sources">资料来源与相关页面</h2>
+      <ul>
+        <li>机场价格、线路、优惠码与售后规则：站长整理的机场资料库（{providersDate}），本站未独立验证。</li>
+        <li>协议支持：<a href={UPSTREAM.concord} rel="noopener">Concord 内核 README</a>。</li>
+        <li>相关页面：<a href="/subscription/">订阅配置与兼容性指南</a>、<a href="/guide/">FLClash 使用教程</a>、<a href="/troubleshooting/no-connection/">无法连接时如何定位</a>。</li>
+      </ul>
+    </section>
+    <p class="doc-feedback">{SITE.editor}维护。价格或规则已经变化？请到<a href="/contact/">联系与纠错</a>页告诉我们。商业关系说明见<a href="/about/#商业关系披露">关于本站</a>。</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .doc-shell > section {
+    max-width: 960px;
+    margin-top: 44px;
+  }
+  .doc-shell > section.wide,
+  .doc-shell > section:first-of-type {
+    max-width: none;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .stats div {
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .stats dt,
+  .facts dt {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+  .stats dd,
+  .facts dd,
+  .rows dd {
+    margin: 0;
+  }
+  .stats strong {
+    display: block;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    color: var(--link);
+  }
+  .stats span {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+  .rank {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--link);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .rank.big {
+    min-width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 1.2rem;
+  }
+  .cmp th,
+  .cmp td {
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  /* 官网列固定在右侧，窄屏横向滚动时也能直接点到 */
+  .cmp .go {
+    position: sticky;
+    right: 0;
+    text-align: center;
+    background: var(--surface);
+    box-shadow: -8px 0 10px -10px rgba(23, 24, 39, 0.35);
+  }
+  .cmp thead .go {
+    background: var(--surface-2);
+  }
+  .go-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .go-btn:hover {
+    background: var(--accent-hover);
+    color: var(--on-accent);
+  }
+  .cmp small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+  .plain {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .provider {
+    margin-bottom: 20px;
+    padding: clamp(16px, 2.6vw, 28px);
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+  .provider > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 14px;
+    margin-bottom: 16px;
+  }
+  .provider > header .btn {
+    margin-left: auto;
+  }
+  .provider h3 {
+    margin: 0;
+    font-size: 1.3rem;
+  }
+  .provider p {
+    color: var(--text);
+    font-size: 1rem;
+  }
+  .provider .en {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 16px;
+  }
+  .facts div {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--surface-2);
+  }
+  .facts .price {
+    background: var(--accent-soft);
+  }
+  .facts strong {
+    display: block;
+    font-size: 1.45rem;
+    line-height: 1.35;
+    color: var(--link);
+  }
+  .facts span {
+    display: block;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+  .facts b {
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+  .notes {
+    margin-bottom: 14px;
+  }
+  .rows {
+    margin: 0 0 12px;
+    font-size: 0.94rem;
+  }
+  .rows div {
+    display: grid;
+    grid-template-columns: 9em minmax(0, 1fr);
+    gap: 2px 16px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+  }
+  .rows dt {
+    color: var(--text-muted);
+  }
+  .provider details {
+    border-top: 1px solid var(--border);
+    padding-top: 6px;
+  }
+  .provider summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--link);
+  }
+  .provider summary::before {
+    content: '+';
+    margin-right: 8px;
+    font-size: 1.2rem;
+  }
+  .provider details[open] summary::before {
+    content: '−';
+  }
+  @media (max-width: 860px) {
+    .stats,
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 620px) {
+    .rows div {
+      grid-template-columns: 1fr;
+    }
+    .provider > header .btn {
+      margin-left: 0;
+      width: 100%;
+    }
+  }
+</style>

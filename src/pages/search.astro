@@ -1,0 +1,62 @@
+---
+// 站内搜索：索引是构建时生成的静态 JSON，匹配完全在浏览器本地进行。
+// 本页 noindex；未启用脚本时，下方的“全部页面”列表仍可完整浏览。
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getAllPages } from '@/lib/pages';
+
+const pages = await getAllPages();
+const groups = [
+  { title: '下载', section: ['home', 'download'] },
+  { title: '使用教程', section: ['guide'] },
+  { title: '故障排查', section: ['troubleshooting'] },
+  { title: '订阅、版本与对比', section: ['subscription', 'versions', 'compare', 'official'] },
+  { title: '本站', section: ['support'] },
+];
+---
+
+<BaseLayout
+  title="站内搜索与全部页面｜FLClash 中文指南"
+  description="在 FLClash 中文指南的教程、下载说明与故障排查页面中搜索，或按分类浏览全部页面。搜索只在浏览器本地进行，不会上传你输入的内容。"
+  path="/search/"
+  noindex
+>
+  <div class="container doc-shell">
+    <header class="page-head">
+      <h1>站内搜索</h1>
+      <p class="lede">输入关键词查找教程与排查页面。搜索在你的浏览器里完成，输入内容不会发送到服务器。</p>
+    </header>
+
+    <form class="search-form" action="/search/" method="get" role="search" data-search-form>
+      <label class="visually-hidden" for="search-q">搜索关键词</label>
+      <input id="search-q" type="search" name="q" placeholder="例如：订阅导入、TUN、arm64" autocomplete="off" />
+      <button class="btn btn-primary" type="submit">搜索</button>
+    </form>
+    <p data-search-status role="status" aria-live="polite"></p>
+    <ul class="search-results" data-search-results></ul>
+    <noscript><p class="notice">搜索需要启用 JavaScript。你也可以直接浏览下面的全部页面。</p></noscript>
+
+    <section aria-labelledby="all-pages">
+      <h2 id="all-pages">全部页面</h2>
+      {
+        groups.map((g) => {
+          const list = pages.filter((p) => g.section.includes(p.section));
+          return (
+            list.length > 0 && (
+              <>
+                <h3>{g.title}</h3>
+                <ul>
+                  {list.map((p) => (
+                    <li>
+                      <a href={p.path}>{p.h1}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )
+          );
+        })
+      }
+    </section>
+  </div>
+  <script is:inline src="/js/search.js" defer></script>
+</BaseLayout>

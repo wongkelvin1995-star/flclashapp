@@ -1,0 +1,6 @@
+# flclashapp.blog —— 允许抓取全部正式页面与静态资源。
+# 搜索页通过页面内的 noindex 指令排除索引，因此这里不屏蔽它（屏蔽后爬虫读不到 noindex）。
+User-agent: *
+Allow: /
+
+Sitemap: https://flclashapp.blog/sitemap.xml

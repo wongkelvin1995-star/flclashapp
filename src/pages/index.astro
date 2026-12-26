@@ -1,0 +1,375 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CinematicHero from '@/components/CinematicHero.astro';
+import ProviderPicks from '@/components/ProviderPicks.astro';
+import VersionCard from '@/components/VersionCard.astro';
+import DeviceChooser from '@/components/DeviceChooser.astro';
+import { SITE } from '@/config/site';
+import { HOME_FAQ } from '@/data/faq';
+import { staticPage } from '@/lib/pages';
+import { faqSchema, webPageSchema, websiteSchema } from '@/lib/schema';
+import { formatDate, releases, stable } from '@/lib/releases';
+
+const page = staticPage('/');
+const schemas = [websiteSchema(), webPageSchema(page), faqSchema(HOME_FAQ)];
+
+const platforms = [
+  {
+    href: '/download/android/',
+    name: 'Android',
+    text: '三种 APK：arm64、armv7、x86_64。也可通过上游的 F-Droid 仓库安装。',
+    link: 'Android APK 与架构选择',
+    icon: 'M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 15h2',
+  },
+  {
+    href: '/download/windows/',
+    name: 'Windows',
+    text: 'Windows 10 及以上。安装版 .exe 或便携版 .zip，分 x64 与 ARM64。',
+    link: 'Windows 安装版与便携版',
+    icon: 'M3 5h18v11H3zM9 20h6M12 16v4',
+  },
+  {
+    href: '/download/macos/',
+    name: 'macOS',
+    text: 'macOS 12 及以上。Apple 芯片与 Intel 各一个 DMG，也可用 Homebrew。',
+    link: 'macOS 芯片架构与首次打开',
+    icon: 'M5 6h14v9H5zM2.5 18.5h19',
+  },
+  {
+    href: '/download/linux/',
+    name: 'Linux',
+    text: '.deb、.rpm 与 AppImage 三种格式，分 x64 与 ARM64。',
+    link: 'Linux 安装包格式选择',
+    icon: 'M3 5h18v14H3zM7 10l3 2.5L7 15M12.5 15H17',
+  },
+];
+
+const steps = [
+  {
+    title: '识别系统与架构',
+    text: '先弄清设备是什么系统、处理器是 x64 还是 ARM。选错架构是安装失败最常见的原因。',
+    href: '/download/',
+    link: '用设备选择器判断',
+  },
+  {
+    title: '下载正确的安装包',
+    text: '只从上游 GitHub 发布页下载，并核对 SHA-256，避免使用被二次打包的文件。',
+    href: '/guide/verify-download/',
+    link: '校验安装包来源',
+  },
+  {
+    title: '导入你自己的配置',
+    text: '在“配置”页添加订阅链接，或导入本地配置文件。软件本身不提供节点。',
+    href: '/guide/import/',
+    link: '导入订阅与配置文件',
+  },
+  {
+    title: '启动并测试连接',
+    text: '在仪表盘启动，选择出站模式与节点，用延迟测试和“请求”页确认流量走向。',
+    href: '/guide/',
+    link: '首次连接完整流程',
+  },
+];
+
+const features = [
+  {
+    title: '配置管理',
+    text: '通过订阅链接或文件导入配置，内置编辑器，可添加自己的规则、代理与策略组，或用覆写脚本在每次更新后处理配置。',
+    who: '适合：有自己的订阅、想在其上做少量定制的用户。',
+  },
+  {
+    title: '三种出站模式与规则分流',
+    text: '规则、全局、直连三种出站模式；规则模式下按域名、地址、进程或规则集匹配，再交给策略组、直连或拒绝。',
+    who: '适合：希望不同网站走不同出口的日常使用。',
+  },
+  {
+    title: '系统代理与虚拟网卡（TUN）',
+    text: '桌面端可设置系统代理，也可开启虚拟网卡接管不认系统代理的程序；Android 端通过系统 VPN 接口工作。',
+    who: '适合：命令行工具、游戏等不读取系统代理的场景。',
+  },
+  {
+    title: '请求、连接与日志',
+    text: '实时查看连接、请求、DNS 查询和日志，点开可以看到命中的规则与出口，失败的连接会显示原因。',
+    who: '适合：需要自己定位“为什么连不上”的用户。',
+  },
+  {
+    title: '备份与恢复',
+    text: '支持备份到 WebDAV 或本地文件，换设备后恢复；恢复时可只恢复配置文件或恢复全部数据。',
+    who: '适合：多设备使用或准备重装系统的用户。',
+  },
+  {
+    title: '平台细节',
+    text: 'Android 有快捷设置磁贴、应用访问控制（分应用代理）与 Android TV 支持；桌面端有托盘菜单和全局快捷键。',
+    who: '适合：想把开关做成一键操作的用户。',
+  },
+];
+
+const guides = [
+  { href: '/guide/', title: '使用教程：从安装到首次连接', text: '按顺序走完安装、免责声明、导入、启动、验证五步。' },
+  { href: '/guide/import/', title: '导入订阅链接与配置文件', text: 'URL、文件、二维码与一键导入链接四种方式及自动更新。' },
+  { href: '/guide/modes/', title: '出站模式：规则、全局、直连', text: '三种模式各自适合什么场景，和系统代理、TUN 是什么关系。' },
+  { href: '/guide/tun/', title: 'TUN（虚拟网卡）模式说明', text: '什么时候需要开，各平台的授权方式与常见报错。' },
+  { href: '/guide/backup/', title: '配置备份与迁移', text: 'WebDAV 与本地备份、恢复策略、跨版本注意事项。' },
+  { href: '/guide/verify-download/', title: '验证安装包来源与校验值', text: '三个系统上计算 SHA-256 并与上游 SHA256SUMS 比对。' },
+  { href: '/compare/flclash-clash-verge/', title: 'FLClash 与 Clash Verge Rev 对比', text: '平台覆盖、内核与界面技术的差异，按设备给出选择建议。' },
+  { href: '/official-links/', title: '官方项目入口核对', text: '上游仓库、发布页、项目主页与反馈渠道的真实地址。' },
+];
+
+const troubles = [
+  { href: '/troubleshooting/install-failed/', title: '安装失败', text: 'APK 装不上、Windows 安装被拦截、macOS 打不开、Linux 依赖问题。' },
+  { href: '/troubleshooting/import-failed/', title: '无法导入', text: '订阅链接报错、配置解析失败、更新订阅失败。' },
+  { href: '/troubleshooting/no-connection/', title: '连接失败', text: '已启动但没有网络、延迟测试全部失败、部分应用不走代理。' },
+  { href: '/troubleshooting/#应用内更新失败', title: '更新失败', text: '应用内更新下载不动、提示未通过校验或找不到更新文件。' },
+];
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path="/"
+  ogTitle="FLClash 中文指南｜跨平台下载与配置"
+  schemas={schemas}
+>
+  <CinematicHero title={page.h1} />
+
+  <section class="section" aria-labelledby="platforms-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="platforms-title">按平台进入下载说明</h2>
+        <p>上游为四个平台发布安装包。每个平台页都说明系统要求、架构识别方法、包类型区别和安装后的第一步。</p>
+      </div>
+      <ul class="grid grid-4">
+        {
+          platforms.map((p) => (
+            <li class="card">
+              <div class="platform-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={p.icon}></path></svg>
+              </div>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+              <a class="text-link" href={p.href}>{p.link}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p style="margin-top:16px;color:var(--text-muted)">
+        iPhone 与 iPad：上游没有发布 iOS 版本，本站也不会提供任何所谓的 iOS 安装包。详见<a href="/guide/ios/">FLClash 有 iOS 版本吗</a>。
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="version-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="version-title">当前版本信息</h2>
+        <p>下面的字段来自对上游 GitHub Releases 的核验快照，而不是手工填写的版本号。</p>
+      </div>
+      <VersionCard />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="steps-title">新手四步流程</h2>
+        <p>第一次使用，按这个顺序来：每一步都有对应的详细教程。</p>
+      </div>
+      <ol class="grid grid-4 steps">
+        {
+          steps.map((s) => (
+            <li>
+              <div class="card" style="height:100%">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <a class="text-link" href={s.href}>{s.link}</a>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="features-title">功能与适用人群</h2>
+        <p>
+          以下功能依据上游说明整理，对应 {stable ? `${stable.tag} 稳定版` : '当前稳定版'}。旧版本的界面与内核不同，差异见<a href="/versions/">版本记录</a>。
+        </p>
+      </div>
+      <ul class="grid grid-3">
+        {
+          features.map((f) => (
+            <li class="card">
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+              <p><small>{f.who}</small></p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="chooser" aria-labelledby="chooser-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="chooser-title">设备选择器：我该下载哪个文件</h2>
+        <p>选择系统后，对照表格里“你的情况”一列找到推荐的包类型。表中的文件链接直接指向上游发布页。</p>
+      </div>
+      <DeviceChooser idPrefix="home" />
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="sub-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="sub-title">订阅与配置：先分清软件和服务</h2>
+        <p>FLClash 是客户端，订阅是你从别处获得的配置。两者出问题时的排查方向完全不同。</p>
+      </div>
+      <ul class="grid grid-3">
+        <li class="card">
+          <h3>软件与订阅的区别</h3>
+          <p>客户端负责读取配置并转发连接；节点、流量与到期时间都属于订阅提供方。本站不提供、也不推荐任何免费订阅链接。</p>
+          <a class="text-link" href="/subscription/">订阅配置与兼容性指南</a>
+        </li>
+        <li class="card">
+          <h3>配置格式兼容性</h3>
+          <p>FLClash 读取 Clash 格式的 YAML 配置。换用 Concord 内核后，少数旧写法会被跳过并给出警告。</p>
+          <a class="text-link" href="/subscription/#配置格式兼容性">查看兼容性要点</a>
+        </li>
+        <li class="card">
+          <h3>导入失败的常见原因</h3>
+          <p>链接返回的不是 YAML、网络访问不到订阅地址、配置里有被拒绝的条目——三类原因各有判断方法。</p>
+          <a class="text-link" href="/troubleshooting/import-failed/">订阅导入失败的检查方法</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="channel-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="channel-title">版本更新与差异</h2>
+        <p>选版本前先了解三件事：渠道、内核和旧版本的取舍。</p>
+      </div>
+      <ul class="grid grid-3">
+        <li class="card">
+          <h3>稳定版</h3>
+          <p>
+            {stable ? `核验时的稳定版是 ${stable.tag}（${formatDate(stable.publishedAt)} 发布）。` : ''}GitHub 的“Latest”标记与应用内“正式版”渠道都指向它，适合日常使用。
+          </p>
+          <a class="text-link" href="/versions/">查看版本时间线</a>
+        </li>
+        <li class="card">
+          <h3>预览版</h3>
+          <p>带 Pre-release 标记，用于提前试验较大的改动，例如 v0.9.5-rs 系列曾用来预览 Concord 内核。不建议作为主力版本。</p>
+          <a class="text-link" href="/versions/#channels">正式版与预览版的区别</a>
+        </li>
+        <li class="card">
+          <h3>内核切换前的旧版本</h3>
+          <p>v0.9.5 及更早版本使用 Go 语言的 mihomo 内核，v0.9.6 起改为 Concord。个别旧配置写法只在旧内核下有效。</p>
+          <a class="text-link" href="/versions/#kernel">内核变化与受影响的配置</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <ProviderPicks />
+
+  <section class="section" aria-labelledby="guides-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="guides-title">教程与专题</h2>
+        <p>每篇解决一个具体问题，并注明适用平台、适用版本与资料来源。</p>
+      </div>
+      <ul class="grid grid-2">
+        {
+          guides.map((g) => (
+            <li>
+              <a class="card-link" href={g.href}>
+                <span class="card-title">{g.title}</span>
+                <span class="card-desc">{g.text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="trouble-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="trouble-title">故障诊断入口</h2>
+        <p>按现象选择入口；不确定属于哪一类时，从<a href="/troubleshooting/">故障排查总览</a>的决策表开始。</p>
+      </div>
+      <ul class="grid grid-4">
+        {
+          troubles.map((t) => (
+            <li>
+              <a class="card-link" href={t.href}>
+                <span class="card-title">{t.title}</span>
+                <span class="card-desc">{t.text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="faq-title">常见问题</h2>
+        <p>
+          回答依据上游 README 与发布说明整理，除特别说明外适用于 v0.9.6 及以上版本，核验于 {formatDate(releases.verifiedAt)}。
+        </p>
+      </div>
+      <div class="faq">
+        {
+          HOME_FAQ.map((item) => (
+            <details>
+              <summary><h3>{item.q}</h3></summary>
+              <p>{item.a}</p>
+              {item.more && (
+                <p class="faq-more">
+                  <a href={item.more.href}>{item.more.label}</a>
+                </p>
+              )}
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="trust-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="trust-title">来源、维护与纠错</h2>
+      </div>
+      <ul class="grid grid-3">
+        <li class="card">
+          <h3>资料来源</h3>
+          <p>版本与安装包信息取自上游 GitHub Releases；功能描述依据上游 README、发布说明与应用内的中文界面文案。每页底部列出具体来源与核验日期。</p>
+          <a class="text-link" href="/official-links/">核对官方项目入口</a>
+        </li>
+        <li class="card">
+          <h3>维护者与更新机制</h3>
+          <p>内容由 {SITE.editor}维护。上游发布新稳定版后，我们核对发布页、更新版本快照与受影响的页面，并如实标注日期；没有实际改动的页面不会刷新日期。</p>
+          <a class="text-link" href="/about/">关于本站与编辑原则</a>
+        </li>
+        <li class="card">
+          <h3>纠错与隐私</h3>
+          <p>本站是独立站点，不代表 FlClash 项目。发现错误请通过纠错页反馈。本站不要求、也不接收你的订阅链接；站内搜索只在浏览器本地完成。</p>
+          <a class="text-link" href="/contact/">提交纠错</a>
+          <span aria-hidden="true"> · </span>
+          <a class="text-link" href="/privacy/">隐私与数据处理</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

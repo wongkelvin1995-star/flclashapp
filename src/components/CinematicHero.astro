@@ -1,0 +1,571 @@
+---
+// 首页开场：Cinematic Zoom（电影式缩放）。
+// 滚动时镜头推进右侧窗口；窗口内部与页面背景同色，铺满屏幕后自然接上第二屏。
+//
+// - 纯 CSS 滚动驱动动画，不运行脚本，不劫持滚动。
+// - 只有装饰场景固定并缩放；标题、说明与按钮留在正常文档流中，随页面滚走，键盘聚焦不会落到看不见的元素上。
+// - 浏览器不支持 animation-timeline、用户开启“减少动态效果”、或 mode 为 none 时，显示同一画面的静态首屏。
+import { SITE, UPSTREAM, OPENING_ANIMATION } from '@/config/site';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+
+// 示意图中的示例内容：不是真实节点或测速数据（图注已说明）
+const nodes = [
+  { name: '香港 01', tag: '流媒体', ms: 38, load: 0.82, bars: 4, on: true },
+  { name: '日本 03', tag: 'AI 工具', ms: 62, load: 0.6, bars: 3, on: false },
+  { name: '新加坡 02', tag: '办公', ms: 71, load: 0.46, bars: 3, on: false },
+  { name: '美国 05', tag: '下载', ms: 156, load: 0.3, bars: 2, on: false },
+];
+const split = [
+  { name: '代理', pct: 62, color: '#7a58ea' },
+  { name: '直连', pct: 31, color: '#b9a8fa' },
+  { name: '拒绝', pct: 7, color: '#8ed655' },
+];
+const RING = 2 * Math.PI * 46;
+const arcs = split.map((x, i) => ({ ...x, offset: split.slice(0, i).reduce((t, y) => t + y.pct, 0) }));
+const sideIcons = [
+  'M-9 1 0-8l9 9M-6 0v8H6V0',
+  'M-8-6H8M-8 0H8M-8 6H8',
+  'M0-9a9 9 0 1 0 .01 0M-9 0H9M0-9c5 5 5 13 0 18M0-9c-5 5-5 13 0 18',
+  'M-9 7V1M-3 7v-11M3 7V-1M9 7V-8',
+  'M0-4a4 4 0 1 0 .01 0M0-9v2M0 7v2M-9 0h2M7 0h2M-6-6l1 1M5 5l1 1M-6 6l1-1M5-5l1-1',
+];
+---
+
+<section class="cine" data-opening={OPENING_ANIMATION}>
+  <div class="scene" aria-hidden="true">
+    <div class="camera">
+      <div class="layer sky"></div>
+      <div class="layer ground"></div>
+      <svg class="layer orbit" viewBox="0 0 600 380">
+        <path d="M34 214C10 96 190 24 330 24s250 90 236 176" class="dots"></path>
+        <circle cx="330" cy="24" r="13" fill="url(#cine-ball)"></circle>
+        <circle cx="566" cy="200" r="11" fill="url(#cine-ball)"></circle>
+      </svg>
+      <div class="layer window">
+        <svg class="window-ui" viewBox="0 0 880 600">
+          <defs>
+            <linearGradient id="cine-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9D89F5"></stop>
+              <stop offset="1" stop-color="#6949DC"></stop>
+            </linearGradient>
+            <linearGradient id="cine-area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8568EE" stop-opacity="0.42"></stop>
+              <stop offset="1" stop-color="#8568EE" stop-opacity="0"></stop>
+            </linearGradient>
+            <radialGradient id="cine-ball" cx="0.38" cy="0.32" r="0.75">
+              <stop offset="0" stop-color="#fff"></stop>
+              <stop offset="0.32" stop-color="#c3b2ff"></stop>
+              <stop offset="0.72" stop-color="#7f5cf0"></stop>
+              <stop offset="1" stop-color="#e6dcff"></stop>
+            </radialGradient>
+          </defs>
+
+          {/* 标题栏 */}
+          <rect class="bar" width="880" height="66"></rect>
+          <circle cx="34" cy="33" r="9" fill="#7a58ea"></circle>
+          <circle cx="62" cy="33" r="9" fill="#a996f3"></circle>
+          <circle cx="90" cy="33" r="9" fill="#cfc4fb"></circle>
+          <rect class="card" x="596" y="13" width="258" height="40" rx="20"></rect>
+          <rect x="600" y="17" width="82" height="32" rx="16" fill="url(#cine-g)"></rect>
+          <g class="t" text-anchor="middle">
+            <text x="641" y="40" class="on">规则</text>
+            <text x="725" y="40">全局</text>
+            <text x="809" y="40">直连</text>
+          </g>
+
+          {/* 侧栏 */}
+          <rect class="bar" y="66" width="78" height="534"></rect>
+          <rect x="15" y="88" width="48" height="48" rx="15" fill="url(#cine-g)"></rect>
+          {sideIcons.map((d, i) => <path class:list={['ico', i === 0 && 'on']} d={d} transform={`translate(39 ${112 + i * 66}) scale(1.15)`}></path>)}
+
+          {/* 开关 */}
+          <rect class="card" x="100" y="88" width="210" height="192" rx="22"></rect>
+          <circle cx="205" cy="168" r="62" fill="#8568EE" opacity="0.12"></circle>
+          <circle cx="205" cy="168" r="44" fill="url(#cine-g)"></circle>
+          <path class="power" d="M205 148v18M192 156a18 18 0 1 0 26 0"></path>
+          <circle cx="284" cy="114" r="8" fill="#8ed655"></circle>
+          <text class="t strong" x="205" y="262" text-anchor="middle">运行中</text>
+
+          {/* 实时流量 */}
+          <rect class="card" x="326" y="88" width="528" height="192" rx="22"></rect>
+          <text class="t strong" x="350" y="124">实时流量</text>
+          <g class="t"><text x="548" y="124">↓ 12.8 MB/s</text><text x="704" y="124">↑ 1.6 MB/s</text></g>
+          <path class="grid" d="M350 160H830M350 200H830M350 240H830"></path>
+          <path d="M350 238c34 0 40-18 66-20s44-62 82-62 50 66 92 66 58-52 100-52 60 20 140 26v64H350Z" fill="url(#cine-area)"></path>
+          <path d="M350 238c34 0 40-18 66-20s44-62 82-62 50 66 92 66 58-52 100-52 60 20 140 26" class="line"></path>
+          <path d="M350 252c60 0 80-14 130-12s80 12 130 4 90-20 220-8" class="line thin"></path>
+          <g class="pt"><circle cx="498" cy="156" r="8"></circle><circle cx="590" cy="222" r="7"></circle><circle cx="690" cy="170" r="7"></circle></g>
+
+          {/* 节点列表 */}
+          {nodes.map((n, i) => (
+            <g transform={`translate(100 ${296 + i * 72})`}>
+              <rect class:list={['card', n.on && 'sel']} width="408" height="62" rx="18"></rect>
+              <circle cx="28" cy="31" r="8" fill={n.on ? '#8ed655' : '#b09cf5'}></circle>
+              <text class="t strong" x="50" y="29">{n.name}</text>
+              <text class="t small" x="172" y="28">{n.tag}</text>
+              <rect class="track" x="50" y="40" width="212" height="8" rx="4"></rect>
+              <rect x="50" y="40" width={212 * n.load} height="8" rx="4" fill="url(#cine-g)"></rect>
+              <text class="t" x="346" y="39" text-anchor="end">{n.ms} ms</text>
+              {[0, 1, 2, 3].map((b) => <rect class:list={['sig', b < n.bars && 'on']} x={360 + b * 9} y={40 - (8 + b * 5)} width="6" height={8 + b * 5} rx="2"></rect>)}
+            </g>
+          ))}
+
+          {/* 规则分流 */}
+          <rect class="card" x="524" y="296" width="330" height="278" rx="22"></rect>
+          <text class="t strong" x="546" y="332">规则分流</text>
+          <g transform="translate(612 402) rotate(-90)" fill="none" stroke-width="17">
+            {arcs.map((a) => <circle r="46" stroke={a.color} stroke-dasharray={`${(a.pct / 100) * RING - 3} ${RING}`} stroke-dashoffset={(-a.offset / 100) * RING}></circle>)}
+          </g>
+          {split.map((x, i) => (
+            <g transform={`translate(550 ${486 + i * 32})`}>
+              <circle cx="6" cy="-7" r="7" fill={x.color}></circle>
+              <text class="t" x="24">{x.name} {x.pct}%</text>
+            </g>
+          ))}
+        </svg>
+      </div>
+      <svg class="layer orbit front" viewBox="0 0 600 380">
+        <path d="M34 214C40 304 160 358 330 356c74-1 128-16 172-44" class="dots"></path>
+        <circle cx="34" cy="214" r="13" fill="url(#cine-ball)"></circle>
+      </svg>
+      <div class="layer phone">
+        <svg viewBox="0 0 140 270">
+          <rect class="phone-face" x="1" y="1" width="138" height="268" rx="24"></rect>
+          <rect x="50" y="11" width="40" height="7" rx="3.5" fill="#c3bbe6"></rect>
+          <circle cx="119" cy="30" r="4" fill="#8ed655"></circle>
+          <circle cx="70" cy="74" r="36" fill="#8568EE" opacity="0.13"></circle>
+          <circle cx="70" cy="74" r="25" fill="url(#cine-g)"></circle>
+          <path class="power" d="M70 63v10M63 67.500a10 10 0 1 0 14 0" stroke-width="2.600"></path>
+          <text class="pt-t strong" x="70" y="124" text-anchor="middle">已连接</text>
+          <rect class="card" x="11" y="133" width="118" height="42" rx="9"></rect>
+          <path d="M18 163c10 0 14-14 26-14s16 12 28 10 20-16 50-12v22H18Z" fill="url(#cine-area)"></path>
+          <path d="M18 163c10 0 14-14 26-14s16 12 28 10 20-16 50-12" class="line" stroke-width="2"></path>
+          {nodes.slice(0, 2).map((n, i) => (
+            <g transform={`translate(11 ${181 + i * 27})`}>
+              <rect class="card" width="118" height="23" rx="8"></rect>
+              <circle cx="11" cy="11.5" r="3.500" fill={n.on ? '#8ed655' : '#b09cf5'}></circle>
+              <text class="pt-t" x="20" y="15">{n.name}</text>
+              <text class="pt-t" x="110" y="15" text-anchor="end">{n.ms} ms</text>
+            </g>
+          ))}
+          <g class="tabs"><rect x="24" y="244" width="22" height="12" rx="6" fill="url(#cine-g)"></rect><circle cx="62" cy="250" r="3.500"></circle><circle cx="84" cy="250" r="3.500"></circle><circle cx="106" cy="250" r="3.500"></circle></g>
+        </svg>
+      </div>
+      <div class="veil"></div>
+    </div>
+  </div>
+
+  <div class="container first-screen">
+    <div class="copy">
+      <h1>{title}</h1>
+      <p class="lede">
+        FLClash 是一款开源、无广告的多平台代理客户端，支持 Android、Windows、macOS 与 Linux。本站帮你选对安装包、导入自己的配置，并在出问题时找到原因。
+      </p>
+      <p class="identity">
+        {SITE.name}是独立维护的中文资料站，不是 FlClash 官方网站；所有下载链接都指向上游 GitHub 发布页。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#chooser">查找我的安装包</a>
+        <a class="btn btn-secondary" href="/guide/">快速入门</a>
+        <a class="text-link" href={UPSTREAM.repo} rel="noopener">上游 GitHub</a>
+      </div>
+    </div>
+    <p class="caption">本站原创示意图，非 FlClash 界面，数据为示例</p>
+  </div>
+</section>
+
+<style>
+  .cine {
+    --screen: calc(100svh - var(--header-h));
+    /* 镜头推进的焦点：桌面端对齐右侧栏中心 */
+    --fx: calc(50% + min(300px, 24vw));
+    --fy: 47%;
+    --win-w: min(470px, 37vw);
+    /* 地面柔光：混入表面色，深色主题下自动变暗 */
+    --glow: color-mix(in srgb, color-mix(in srgb, var(--surface) 72%, #f08ae8) 62%, transparent);
+    position: relative;
+    isolation: isolate;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .camera {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+  }
+  .layer {
+    position: absolute;
+    left: var(--fx);
+    top: var(--fy);
+    translate: -50% -50%;
+  }
+  .sky {
+    width: 200vmax;
+    height: 200vmax;
+    background: radial-gradient(circle, color-mix(in srgb, var(--violet-light) 62%, var(--bg)) 0%, color-mix(in srgb, var(--violet-light) 24%, var(--bg)) 20%, var(--bg) 46%);
+  }
+  /* 地面投影与柔光 */
+  .ground {
+    width: calc(var(--win-w) * 1.7);
+    height: calc(var(--win-w) * 0.34);
+    margin-top: calc(var(--win-w) * 0.5);
+    background:
+      radial-gradient(ellipse 38% 30% at 48% 40%, rgba(88, 62, 190, 0.34), transparent 100%),
+      radial-gradient(ellipse 16% 26% at 26% 66%, var(--glow), transparent 100%),
+      radial-gradient(ellipse 20% 30% at 62% 74%, var(--glow), transparent 100%);
+    --to: 8;
+  }
+  .orbit {
+    --to: 8;
+    width: calc(var(--win-w) * 1.42);
+    height: auto;
+    max-width: none;
+    overflow: visible;
+  }
+  .dots {
+    fill: none;
+    stroke: color-mix(in srgb, #fff 82%, var(--violet-light));
+    stroke-width: 3.8;
+    stroke-linecap: round;
+    stroke-dasharray: 0.1 8;
+  }
+  .window,
+  .phone svg {
+    --edge: color-mix(in srgb, var(--violet-light) 34%, var(--surface));
+    --edge-deep: color-mix(in srgb, var(--violet) 34%, var(--surface));
+  }
+  .window {
+    /* 3D 图层按布局尺寸栅格化：以 2 倍尺寸布局、0.5 倍显示，推近时才清晰 */
+    --w: calc(var(--win-w) * 2);
+    --d: calc(var(--w) * 0.006);
+    --to: 3.5;
+    scale: 0.5;
+    width: var(--w);
+    aspect-ratio: 880 / 600;
+    border-radius: calc(var(--w) * 0.05);
+    overflow: hidden;
+    /* 与页面背景同色：界面内容散去后，这里就是第二屏的底色 */
+    background: var(--bg);
+    /* 斜放的立体窗口；开场推进时由斜转正 */
+    transform: perspective(calc(var(--w) * 2.7)) rotateX(2deg) rotateY(19deg);
+    box-shadow:
+      calc(var(--d) * -1) calc(var(--d) * 0.6) 0 var(--edge),
+      calc(var(--d) * -2) calc(var(--d) * 1.2) 0 var(--edge),
+      calc(var(--d) * -3) calc(var(--d) * 1.8) 0 var(--edge),
+      calc(var(--d) * -4) calc(var(--d) * 2.4) 0 var(--edge-deep),
+      calc(var(--d) * 2) calc(var(--d) * 14) calc(var(--d) * 22) rgba(74, 50, 170, 0.28);
+  }
+  .window-ui,
+  .phone svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-family: var(--font);
+  }
+  .window-ui {
+    background: linear-gradient(155deg, var(--surface) 20%, color-mix(in srgb, var(--violet-light) 34%, var(--surface)) 100%);
+  }
+  .bar {
+    fill: color-mix(in srgb, var(--violet-light) 11%, var(--surface));
+  }
+  .card {
+    fill: color-mix(in srgb, var(--violet-light) 7%, var(--surface));
+    stroke: color-mix(in srgb, var(--violet-light) 26%, var(--surface));
+    stroke-width: 1.5;
+  }
+  .phone .card {
+    stroke-width: 0.8;
+  }
+  .card.sel {
+    fill: color-mix(in srgb, var(--violet-light) 20%, var(--surface));
+    stroke: var(--violet-light);
+  }
+  .t {
+    font-size: 20px;
+    fill: var(--text-muted);
+  }
+  .strong {
+    font-weight: 700;
+    fill: var(--text);
+  }
+  .small {
+    font-size: 17px;
+  }
+  .t .on {
+    fill: #fff;
+    font-weight: 700;
+  }
+  .pt-t {
+    font-size: 9.5px;
+    fill: var(--text-muted);
+  }
+  .pt-t.strong {
+    font-size: 11px;
+    fill: var(--text);
+  }
+  .ico {
+    fill: none;
+    stroke: color-mix(in srgb, var(--violet-light) 80%, var(--text-muted));
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ico.on {
+    stroke: #fff;
+  }
+  .power {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .grid {
+    stroke: color-mix(in srgb, var(--violet-light) 24%, transparent);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 7;
+  }
+  .line {
+    fill: none;
+    stroke: #7a58ea;
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .line.thin {
+    stroke: #b9a8fa;
+    stroke-width: 3;
+  }
+  .phone .line {
+    stroke-width: 2;
+  }
+  .phone .power {
+    stroke-width: 2.6;
+  }
+  .pt circle {
+    fill: #fff;
+    stroke: #7a58ea;
+    stroke-width: 4;
+  }
+  .track {
+    fill: color-mix(in srgb, var(--violet-light) 24%, var(--surface));
+  }
+  .sig {
+    fill: color-mix(in srgb, var(--violet-light) 36%, var(--surface));
+  }
+  .sig.on {
+    fill: #7a58ea;
+  }
+  .tabs circle {
+    fill: color-mix(in srgb, var(--violet-light) 55%, var(--surface));
+  }
+  .phone {
+    --to: 9;
+    width: calc(var(--win-w) * 0.29);
+    margin: calc(var(--win-w) * 0.16) 0 0 calc(var(--win-w) * 0.46);
+    /* 缩放中心仍是窗口中心，手机因此会从画面右下方掠过 */
+    transform-origin: calc(50% - var(--win-w) * 0.46) calc(50% - var(--win-w) * 0.16);
+  }
+  .phone svg {
+    --d: calc(var(--win-w) * 0.005);
+    border-radius: calc(var(--win-w) * 0.052);
+    transform: perspective(calc(var(--win-w) * 2)) rotateY(14deg);
+    box-shadow:
+      calc(var(--d) * -1) calc(var(--d) * 0.4) 0 var(--edge),
+      calc(var(--d) * -2) calc(var(--d) * 0.8) 0 var(--edge),
+      calc(var(--d) * -3) calc(var(--d) * 1.2) 0 var(--edge-deep),
+      0 calc(var(--d) * 10) calc(var(--d) * 16) rgba(74, 50, 170, 0.32);
+  }
+  .phone-face {
+    fill: color-mix(in srgb, var(--violet-light) 5%, var(--surface));
+    stroke: var(--edge);
+    stroke-width: 2;
+  }
+  .veil {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    opacity: 0;
+  }
+
+  .first-screen {
+    min-height: var(--screen);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding-block: 32px 20px;
+  }
+  .copy {
+    align-self: center;
+    max-width: min(520px, 46%);
+  }
+  .copy h1 {
+    margin-bottom: 0.45em;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: 1.08rem;
+  }
+  .identity {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 22px;
+  }
+  .caption {
+    margin: 16px 0 0;
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 860px) {
+    .cine {
+      --fx: 50%;
+      --fy: calc(100% - clamp(118px, 17.5svh, 150px));
+      --win-w: min(240px, 55vw);
+    }
+    .first-screen {
+      /* 为下方画面留出空间，矮屏上文字也不会压住窗口 */
+      padding-top: 28px;
+    }
+    .copy {
+      align-self: start;
+      max-width: none;
+      padding-bottom: 176px;
+    }
+    .caption {
+      text-align: center;
+      margin-top: 0;
+    }
+  }
+
+  /* 矮屏（小手机、横屏）：窗口只从底边露头，不压住按钮，滚动时再推上来 */
+  @media (max-width: 860px) and (max-height: 700px) {
+    .cine {
+      --fy: calc(100% + 40px);
+    }
+  }
+
+  @media print {
+    .scene {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .cine[data-opening='cinematic-zoom'] {
+        /* 推进所用的滚动距离；第二屏在推进后段就开始从下方进入，避免出现空白 */
+        --travel: 66svh;
+      }
+      .cine[data-opening='cinematic-zoom']::after {
+        content: '';
+        display: block;
+        height: 100svh;
+      }
+      .cine[data-opening='cinematic-zoom'] + :global(.section) {
+        position: relative;
+        z-index: 1;
+        margin-top: -61svh;
+      }
+      .cine[data-opening='cinematic-zoom'] .camera {
+        position: sticky;
+        top: var(--header-h);
+        height: var(--screen);
+      }
+      .cine[data-opening='cinematic-zoom'] :is(.sky, .ground, .orbit, .window, .phone, .window-ui, .veil, .caption, .copy) {
+        /* 不要合写成 animation 简写：构建时的压缩器会把 animation-timeline 并进简写，浏览器会丢弃整条声明 */
+        animation-name: cine-zoom;
+        animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.55);
+        animation-fill-mode: both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 var(--travel);
+      }
+      .cine[data-opening='cinematic-zoom'] .sky {
+        --to: 1.5;
+      }
+      .cine[data-opening='cinematic-zoom'] :is(.ground, .orbit, .phone) {
+        animation-name: cine-zoom, cine-out;
+      }
+      .cine[data-opening='cinematic-zoom'] .window {
+        animation-name: cine-zoom, cine-level;
+      }
+      .cine[data-opening='cinematic-zoom'] .window-ui {
+        animation-name: cine-dissolve;
+      }
+      .cine[data-opening='cinematic-zoom'] :is(.copy, .caption) {
+        animation-name: cine-copy;
+        animation-timing-function: linear;
+      }
+      .cine[data-opening='cinematic-zoom'] .caption {
+        animation-range: 0 calc(var(--travel) * 0.45);
+      }
+      .cine[data-opening='cinematic-zoom'] .copy:focus-within {
+        opacity: 1 !important;
+      }
+      .cine[data-opening='cinematic-zoom'] .veil {
+        animation-name: cine-in;
+        animation-timing-function: linear;
+      }
+    }
+  }
+
+  @keyframes cine-zoom {
+    to {
+      scale: var(--to);
+    }
+  }
+  /* 窗口由斜转正，正对镜头后再穿过去 */
+  @keyframes cine-level {
+    75%,
+    to {
+      transform: perspective(calc(var(--w) * 2.7)) rotateX(0deg) rotateY(0deg);
+    }
+  }
+  @keyframes cine-copy {
+    28% {
+      opacity: 1;
+    }
+    60%,
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes cine-out {
+    55%,
+    to {
+      opacity: 0;
+    }
+  }
+  /* 窗口内容保留到镜头几乎穿过窗口时才散去，避免中段画面发空 */
+  @keyframes cine-dissolve {
+    45% {
+      opacity: 1;
+    }
+    92%,
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes cine-in {
+    0%,
+    60% {
+      opacity: 0;
+    }
+    95%,
+    to {
+      opacity: 1;
+    }
+  }
+</style>

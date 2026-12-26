@@ -1,0 +1,1400 @@
+{
+  "libraryDate": "2026-12-23",
+  "providers": [
+    {
+      "rank": 1,
+      "name": "灵动云",
+      "nameEn": "LingDongYun / LingDong Cloud",
+      "url": "https://varnexa.lingdongaff.com/#/?code=LUCcoYub",
+      "founded": "2026 年 7 月",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+      "line": "IEPL 专线 + BGP 智能调度，穿云套餐为 IPLC 专线",
+      "protocol": "Shadowsocks",
+      "nodes": "香港 20、台湾 10、日本 10、新加坡 10、美国 10",
+      "rate": "全节点统一 1x 倍率",
+      "support": "Crisp 在线客服、工单、Telegram 公告频道",
+      "supportHours": "工单 24 小时内回复",
+      "plans": [
+        {
+          "name": "拂风",
+          "data": "100 GB",
+          "dataGB": 100,
+          "monthly": "20",
+          "yearly": "204",
+          "limited": false
+        },
+        {
+          "name": "驭浪",
+          "data": "300 GB",
+          "dataGB": 300,
+          "monthly": "50",
+          "yearly": "510",
+          "limited": false
+        },
+        {
+          "name": "破晓",
+          "data": "700 GB",
+          "dataGB": 700,
+          "monthly": "100",
+          "yearly": "1020",
+          "limited": false
+        },
+        {
+          "name": "凌霄",
+          "data": "1500 GB",
+          "dataGB": 1500,
+          "monthly": "180",
+          "yearly": "1836",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "穿云（IPLC 专线）：70 GB/月，¥99/年（每 30 天刷新）"
+      ],
+      "dataPacks": [
+        "闲云：150 GB，¥199",
+        "惊云：400 GB，¥499",
+        "飞云：800 GB，¥899"
+      ],
+      "devices": "不限同时在线设备数",
+      "systems": "Windows、macOS、Android（官方客户端），iOS（Nextin 客户端，具体获取方式联系客服）",
+      "clash": "支持",
+      "subscription": "订阅链接不在用户中心直接显示，所有套餐都可联系客服获取对应的订阅链接",
+      "coupon": {
+        "code": "ld888",
+        "discount": "8 折",
+        "applies": "拂风、驭浪、破晓、凌霄四档周期套餐（含长周期）",
+        "excludes": "穿云、不限时流量包、至尊私人定制",
+        "limit": null
+      },
+      "refund": "可申请退款与升级补差价，具体条件以平台指引为准",
+      "trial": "无免费试用",
+      "payment": "支付宝、USDT；微信支付需联系客服咨询",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 2,
+      "name": "暮光加速",
+      "nameEn": "Twilight",
+      "url": "https://varnexa.twilightaff.com/#/?code=J541nwG0",
+      "founded": "2026 年 6 月",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+      "line": "BGP 智能路由 + IPLC 专线出口",
+      "protocol": "VLESS",
+      "nodes": "香港 20、台湾 10、日本 10、新加坡 10、美国 10",
+      "rate": "全节点 1x 倍率",
+      "support": "工单",
+      "supportHours": "24 小时",
+      "plans": [
+        {
+          "name": "基础版",
+          "data": "120 GB",
+          "dataGB": 120,
+          "monthly": "20",
+          "yearly": "204",
+          "limited": false
+        },
+        {
+          "name": "标准版",
+          "data": "300 GB",
+          "dataGB": 300,
+          "monthly": "40",
+          "yearly": "408",
+          "limited": false
+        },
+        {
+          "name": "旗舰版",
+          "data": "700 GB",
+          "dataGB": 700,
+          "monthly": "100",
+          "yearly": "1020",
+          "limited": false
+        },
+        {
+          "name": "至尊版",
+          "data": "1500 GB",
+          "dataGB": 1500,
+          "monthly": "180",
+          "yearly": "1836",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "年付轻量版：70 GB/月，¥109/年（每 30 天刷新）"
+      ],
+      "dataPacks": [
+        "轻量包：150 GB，¥219",
+        "标准包：400 GB，¥529",
+        "大容量包：800 GB，¥959"
+      ],
+      "devices": "不限同时在线设备数",
+      "systems": "Windows、macOS、iOS、Android",
+      "clash": "支持",
+      "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+      "coupon": {
+        "code": "mm88",
+        "discount": "8 折",
+        "applies": "周期套餐",
+        "excludes": "年付轻量版",
+        "limit": null
+      },
+      "refund": "提供退款，具体条件请先询问客服",
+      "trial": "无免费试用",
+      "payment": "支付宝；微信、USDT 需联系客服",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 3,
+      "name": "微风网络",
+      "nameEn": "Breezenet",
+      "url": "https://edp01.breezenetaff.com/#/?code=ERPDWCI0",
+      "founded": "2023 年",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，53 个节点",
+      "line": "全 IPLC 专线",
+      "protocol": "VLESS",
+      "nodes": "香港 14、日本 14（含直连）、新加坡 10、美国 10、台湾 5",
+      "rate": "1x 倍率",
+      "support": "用户中心工单（在线客服是否开放以官网为准）",
+      "supportHours": "7×24 小时在线，夜间由 AI 客服值守",
+      "plans": [
+        {
+          "name": "乘风（Riding）",
+          "data": "200 GB",
+          "dataGB": 200,
+          "monthly": "25",
+          "yearly": "240",
+          "limited": false
+        },
+        {
+          "name": "破风（Breaking）",
+          "data": "500 GB",
+          "dataGB": 500,
+          "monthly": "55",
+          "yearly": "528",
+          "limited": false
+        },
+        {
+          "name": "御风（Mastery）",
+          "data": "1200 GB",
+          "dataGB": 1200,
+          "monthly": "125",
+          "yearly": "998",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "清风（Breeze）：60 GB/月，¥99/年（从购买日起每月自动重置）"
+      ],
+      "dataPacks": [
+        "微风·不限时：100 GB，¥100",
+        "信风·不限时：270 GB，¥200",
+        "长风·不限时：570 GB，¥370"
+      ],
+      "devices": "不限同时在线设备数，所有设备共用同一份流量",
+      "systems": "Windows 10 及以上、macOS 10.15 及以上、Android 5.0 及以上、iOS 15 及以上（iOS 通过 Nextin 登录）",
+      "clash": "支持",
+      "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+      "coupon": {
+        "code": "weifeng90",
+        "discount": "9 折",
+        "applies": "乘风、破风、御风",
+        "excludes": "清风、微风·不限时、信风·不限时、长风·不限时",
+        "limit": null
+      },
+      "refund": "不支持退款",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信、USDT",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 4,
+      "name": "飞猫云",
+      "nameEn": "FlyCat Cloud",
+      "url": "https://flycat1.flycatvipaff.cc/#/?code=Sy0560Tc",
+      "founded": "2023 年",
+      "regions": "香港、台湾、日本、新加坡、美国、韩国、马来西亚、越南、菲律宾、泰国、印度、英国、法国、德国、阿根廷等，共 63 个节点",
+      "line": "全 IPLC 专线",
+      "protocol": "Shadowsocks、VLESS",
+      "nodes": "香港 20、台湾 10、日本 10、新加坡 10、美国 10、韩国 3",
+      "rate": "全节点 1x 倍率，高峰不降速",
+      "support": "用户中心工单、在线客服",
+      "supportHours": null,
+      "plans": [
+        {
+          "name": "星耀版",
+          "data": "150 GB",
+          "dataGB": 150,
+          "monthly": "25",
+          "yearly": "240",
+          "limited": false
+        },
+        {
+          "name": "星环版",
+          "data": "300 GB",
+          "dataGB": 300,
+          "monthly": "45",
+          "yearly": "432",
+          "limited": false
+        },
+        {
+          "name": "银河版",
+          "data": "600 GB",
+          "dataGB": 600,
+          "monthly": "85",
+          "yearly": "816",
+          "limited": false
+        },
+        {
+          "name": "宇宙版",
+          "data": "1000 GB",
+          "dataGB": 1000,
+          "monthly": "150",
+          "yearly": "1360",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "学生版：50 GB/月，¥84/年（每月自动刷新）"
+      ],
+      "dataPacks": [
+        "不限时套餐：1000 GB，¥680（用完可付费重置，¥612）"
+      ],
+      "devices": "不限同时在线设备数",
+      "systems": "Windows、macOS、Android、iOS",
+      "clash": "支持",
+      "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+      "coupon": {
+        "code": "flycat888",
+        "discount": "8 折",
+        "applies": "季付及以上周期套餐",
+        "excludes": "月付",
+        "limit": "新用户专享"
+      },
+      "refund": "需联系客服，根据订单条款处理",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信、USDT",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 5,
+      "name": "大佬云",
+      "nameEn": "DalaoYun",
+      "url": "https://a01vipaff.dalaoyunaff.com/#/?code=VNBNRLZL",
+      "founded": "2026 年",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+      "line": "IEPL 专线",
+      "protocol": "VLESS",
+      "nodes": "香港 20、台湾 10、日本 10、新加坡 10、美国 10",
+      "rate": "周期套餐全节点 1x 倍率",
+      "support": "用户中心工单、Crisp 在线客服（在官网或客户端内咨询）",
+      "supportHours": "真人即时客服，相关资讯需通过永久官网询问",
+      "plans": [
+        {
+          "name": "初云·福利版",
+          "data": "120 GB",
+          "dataGB": 120,
+          "monthly": "19.99",
+          "yearly": null,
+          "limited": false
+        },
+        {
+          "name": "初云·进阶版",
+          "data": "150 GB",
+          "dataGB": 150,
+          "monthly": "25",
+          "yearly": null,
+          "limited": false
+        },
+        {
+          "name": "凌云·基础版",
+          "data": "300 GB",
+          "dataGB": 300,
+          "monthly": "43",
+          "yearly": "408",
+          "limited": false
+        },
+        {
+          "name": "御云·高级版",
+          "data": "600 GB",
+          "dataGB": 600,
+          "monthly": "73",
+          "yearly": "696",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "年付活动包：60 GB/月，¥96/年"
+      ],
+      "dataPacks": [
+        "闲云·随心包：78 GB，¥99",
+        "悠云·长享包：160 GB，¥199"
+      ],
+      "devices": "不限同时在线设备数",
+      "systems": "Windows、macOS、Android（官方客户端），iOS（通过 Nextin）",
+      "clash": "支持",
+      "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+      "coupon": {
+        "code": "dly888",
+        "discount": "7 折",
+        "applies": "所有套餐",
+        "excludes": null,
+        "limit": "一次性使用"
+      },
+      "refund": "需联系客服申请退款",
+      "trial": "官方不提供试用",
+      "payment": "仅支持支付宝",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 6,
+      "name": "飞V",
+      "nameEn": "FlyV",
+      "url": "https://varnexa.flyvaff.com/#/?code=RQu8TVtE",
+      "founded": "2026 年",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60个节点",
+      "line": "香港：IEPL 专线 x20节点；台湾：IEPL 专线 x10节点；日本：IPLC / IEPL 专线 x10节点；新加坡：IPLC / IEPL 专线 x10节点；美国：BGP 直连优化 x10节点",
+      "protocol": "Shadowsocks",
+      "nodes": null,
+      "rate": "常规会员套餐全节点统一 1x 倍率",
+      "support": "官网用户中心工单",
+      "supportHours": "工作时间内处理",
+      "plans": [
+        {
+          "name": "入门方案",
+          "data": "150 GB",
+          "dataGB": 150,
+          "monthly": "25",
+          "yearly": "255",
+          "limited": false
+        },
+        {
+          "name": "进阶方案",
+          "data": "380 GB",
+          "dataGB": 380,
+          "monthly": "50",
+          "yearly": "510",
+          "limited": false
+        },
+        {
+          "name": "高端方案",
+          "data": "800 GB",
+          "dataGB": 800,
+          "monthly": "110",
+          "yearly": "1122",
+          "limited": false
+        },
+        {
+          "name": "商业方案",
+          "data": "1.8 TB",
+          "dataGB": 1800,
+          "monthly": "190",
+          "yearly": "1938",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "年付标准轻量版：65 GB/月，¥99/年"
+      ],
+      "dataPacks": [
+        "单次轻量版 · 小流量包：130 GB，¥189",
+        "单次轻量版 · 标准流量包：380 GB，¥479",
+        "单次轻量版 · 精英流量包：600 GB，¥799"
+      ],
+      "devices": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+      "systems": "Windows、macOS、Android、iOS",
+      "clash": "支持",
+      "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+      "coupon": {
+        "code": "fly20",
+        "discount": "8 折（例如入门方案月付折后约 ¥20）",
+        "applies": "入门、进阶、高端、商业四档周期套餐（含长周期）",
+        "excludes": "年付标准轻量版、不限时流量包、独享黄金专线",
+        "limit": "新用户首单专享，每个账号限用一次"
+      },
+      "refund": "联系客服确认订单退款条件",
+      "trial": "需联系客服",
+      "payment": "支付宝、微信、USDT（以订单结算页面为准）",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 7,
+      "name": "浪网",
+      "nameEn": "WaveNet",
+      "url": "https://varnexa.wavenetaff.com/#/?code=auP9Tve0",
+      "founded": "2026 年 7 月",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+      "line": "企业级 IEPL 专线 + 三网优化 + 智能负载均衡",
+      "protocol": "VLESS",
+      "nodes": "香港 20、台湾 10、日本 10、新加坡 10、美国 10（后台节点统计）",
+      "rate": "全节点 1x 倍率",
+      "support": "Telegram 真人客服、工单",
+      "supportHours": "在后台咨询客服；客服未第一时间回复时，可提交工单",
+      "plans": [
+        {
+          "name": "入门",
+          "data": "150 GB",
+          "dataGB": 150,
+          "monthly": "30",
+          "yearly": "306",
+          "limited": false
+        },
+        {
+          "name": "进阶",
+          "data": "400 GB",
+          "dataGB": 400,
+          "monthly": "70",
+          "yearly": "714",
+          "limited": false
+        },
+        {
+          "name": "高端",
+          "data": "800 GB",
+          "dataGB": 800,
+          "monthly": "120",
+          "yearly": "1224",
+          "limited": false
+        },
+        {
+          "name": "商业",
+          "data": "2000 GB",
+          "dataGB": 2000,
+          "monthly": "200",
+          "yearly": "2040",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "年付标准（全 IPLC 专线）：80 GB/月，¥119/年"
+      ],
+      "dataPacks": [
+        "小流量包：180 GB，¥239",
+        "标准流量包：450 GB，¥569",
+        "精英流量包：900 GB，¥1099"
+      ],
+      "devices": "不限同时在线设备数",
+      "systems": "Windows 10 及以上、macOS 10.15 及以上、iOS 12.0 及以上、Android 5.0 及以上",
+      "clash": "支持",
+      "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+      "coupon": {
+        "code": "lw888",
+        "discount": "8 折",
+        "applies": "常规周期套餐",
+        "excludes": "年付标准",
+        "limit": "新用户首单专享"
+      },
+      "refund": "需联系客服",
+      "trial": "需联系客服",
+      "payment": "支付宝、微信、USDT",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 8,
+      "name": "隐形人",
+      "nameEn": "Invisible Network",
+      "url": "https://varnexa.invisibleaff.com/#/?code=EK3xs9ZO",
+      "founded": "2026 年",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+      "line": "全节点 IEPL 专线 + BGP 智能优化",
+      "protocol": "VLESS（配合 TLS / REALITY）",
+      "nodes": "香港 20、台湾 10、日本 10、新加坡 10、美国 10",
+      "rate": "全节点 1x 倍率",
+      "support": "24 小时客服专线",
+      "supportHours": "24 小时在线客服",
+      "plans": [
+        {
+          "name": "白银纪元",
+          "data": "144 GB",
+          "dataGB": 144,
+          "monthly": "24",
+          "yearly": "244.8",
+          "limited": false
+        },
+        {
+          "name": "黄金序列",
+          "data": "360 GB",
+          "dataGB": 360,
+          "monthly": "48",
+          "yearly": "489.6",
+          "limited": false
+        },
+        {
+          "name": "铂金至臻",
+          "data": "750 GB",
+          "dataGB": 750,
+          "monthly": "105",
+          "yearly": "1071",
+          "limited": false
+        },
+        {
+          "name": "钻石穹顶",
+          "data": "1600 GB",
+          "dataGB": 1600,
+          "monthly": "185",
+          "yearly": "1887",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "星耀风暴：80 GB/月，¥109/年（每 30 天刷新）"
+      ],
+      "dataPacks": [
+        "小流量包：160 GB，¥229（限 1 台设备）",
+        "标准流量包：420 GB，¥549（限 2 台设备）",
+        "精英流量包：1000 GB，¥1199（限 3 台设备）"
+      ],
+      "devices": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+      "systems": "Windows、macOS、Linux、iOS、Android",
+      "clash": "支持",
+      "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+      "coupon": {
+        "code": "yxr888",
+        "discount": "8 折",
+        "applies": "全部套餐（个别套餐无法使用时，需联系客服核对）",
+        "excludes": null,
+        "limit": "新用户限用一次"
+      },
+      "refund": "支持不满意退款，适用范围以条款为准",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信、USDT",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 9,
+      "name": "梯子云",
+      "nameEn": "LadderCloud",
+      "url": "https://tiziy01.ladderaff.com/#/?code=LGBPYVFE",
+      "founded": "2025 年",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+      "line": "初阶：基础中转；中阶：BGP 三网入口优化 + 中转出口；高阶：IEPL 专线；顶阶：企业级专线集群",
+      "protocol": "VLESS",
+      "nodes": "香港 20、台湾 10、日本 10、新加坡 10、美国 10",
+      "rate": "初阶套餐全节点 1x 计费（其他档位未列倍率表）",
+      "support": "在线客服、工单",
+      "supportHours": "24 小时在线客服",
+      "plans": [
+        {
+          "name": "初阶网络·基础视界",
+          "data": "125 GB",
+          "dataGB": 125,
+          "monthly": "25",
+          "yearly": "255",
+          "limited": false
+        },
+        {
+          "name": "中阶加速·极清多线",
+          "data": "350 GB",
+          "dataGB": 350,
+          "monthly": "60",
+          "yearly": "612",
+          "limited": false
+        },
+        {
+          "name": "高阶专线·全球智联",
+          "data": "750 GB",
+          "dataGB": 750,
+          "monthly": "110",
+          "yearly": "1122",
+          "limited": false
+        },
+        {
+          "name": "顶阶商业·全球骨干",
+          "data": "1600 GB",
+          "dataGB": 1600,
+          "monthly": "190",
+          "yearly": "1938",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "天梯随行·年度保活方案：60 GB/月，¥89/年"
+      ],
+      "dataPacks": [
+        "永不限时轻量包：120 GB，¥169",
+        "永不限时标准包：350 GB，¥449",
+        "永不限时精英包：700 GB，¥849"
+      ],
+      "devices": "不限同时在线设备数",
+      "systems": "Windows、macOS、Android、iOS（官方自研客户端）",
+      "clash": "支持",
+      "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接，可用于 Clash、Clash Verge、Shadowrocket、sing-box 等",
+      "coupon": {
+        "code": "tzy888",
+        "discount": "8 折",
+        "applies": "初阶网络·基础视界（125 GB/月）",
+        "excludes": null,
+        "limit": null
+      },
+      "refund": "未见正式退款政策，以面板条款或客服书面答复为准",
+      "trial": "未见免费试用说明",
+      "payment": "支付宝、微信、USDT",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 10,
+      "name": "无忧连接",
+      "nameEn": "WuyouLink",
+      "url": "https://wep01.worryfreeaff.com/#/?code=FCliUHlf",
+      "founded": "2026 年",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+      "line": "IPLC 专线（舒心为高级 IPLC，省心、MINI 为黄金 IPLC，随心、忘忧与永久不限时包为钻石 IPLC）；顶级专线·钻石无忧链接为 IEPL 专线，单节点峰值 2.5 Gbps",
+      "protocol": "VLESS、Trojan、Hysteria2",
+      "nodes": "香港 15、台湾 5、日本 10、新加坡 10、美国 10",
+      "rate": "全线 1x 倍率",
+      "support": "在线客服",
+      "supportHours": "7×24 小时在线，夜间由 AI 客服值守",
+      "plans": [
+        {
+          "name": "舒心链接",
+          "data": "160 GB",
+          "dataGB": 160,
+          "monthly": "25",
+          "yearly": "240",
+          "limited": false
+        },
+        {
+          "name": "省心链接",
+          "data": "350 GB",
+          "dataGB": 350,
+          "monthly": "45",
+          "yearly": "432",
+          "limited": false
+        },
+        {
+          "name": "随心链接",
+          "data": "600 GB",
+          "dataGB": 600,
+          "monthly": "77",
+          "yearly": "739",
+          "limited": false
+        },
+        {
+          "name": "忘忧链接",
+          "data": "1000 GB",
+          "dataGB": 1000,
+          "monthly": "117",
+          "yearly": "1123",
+          "limited": false
+        },
+        {
+          "name": "顶级专线·钻石无忧链接（IEPL 专线，原生 IP）",
+          "data": "150 GB",
+          "dataGB": 150,
+          "monthly": "79",
+          "yearly": "800",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "MINI·年付链接（黄金 IPLC 专线）：50 GB/月，¥79/年（每月自动刷新流量）"
+      ],
+      "dataPacks": [
+        "100G 永久不限时·无忧链接：100 GB，¥98",
+        "300G 永久不限时·无忧链接：300 GB，¥268",
+        "1TB 永久不限时·无忧链接：1000 GB，¥680"
+      ],
+      "devices": "不限同时在线设备数",
+      "systems": "Windows、macOS、iOS、Android",
+      "clash": "支持",
+      "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+      "coupon": {
+        "code": "wuyou666",
+        "discount": "8 折",
+        "applies": "舒心链接（160 GB/月，月付 ¥25）",
+        "excludes": "MINI·年付链接",
+        "limit": null
+      },
+      "refund": "依实际订单条件处理，以客服答复为准",
+      "trial": "无免费试用，可购买常规月付套餐体验",
+      "payment": "支付宝、微信、USDT",
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "rank": 11,
+      "name": "Firefly",
+      "nameEn": "Firefly",
+      "url": "https://vip02.fireflyaff.com/#/?code=xoDD1QBg",
+      "founded": "2026 年",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，49 个节点",
+      "line": "IPLC 专线",
+      "protocol": "VLESS",
+      "nodes": "香港 15、台湾 5、日本 10、新加坡 10、美国 9（共 49 个）",
+      "rate": "1.0x",
+      "support": "在线客服",
+      "supportHours": "7×24 小时在线，夜间由 AI 客服值守",
+      "plans": [
+        {
+          "name": "Lite",
+          "data": "150 GB",
+          "dataGB": 150,
+          "monthly": "25",
+          "yearly": "240",
+          "limited": false
+        },
+        {
+          "name": "Plus",
+          "data": "300 GB",
+          "dataGB": 300,
+          "monthly": "45",
+          "yearly": "432",
+          "limited": false
+        },
+        {
+          "name": "Blaze",
+          "data": "600 GB",
+          "dataGB": 600,
+          "monthly": "85",
+          "yearly": "816",
+          "limited": false
+        },
+        {
+          "name": "Nova",
+          "data": "1000 GB",
+          "dataGB": 1000,
+          "monthly": "150",
+          "yearly": "1360",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "年付版：60 GB/月，¥96/年"
+      ],
+      "dataPacks": [
+        "不限时套餐：100 GB，¥100"
+      ],
+      "devices": "不限同时在线设备数",
+      "systems": "Windows 10 及以上、macOS 10.15 及以上、Android 5.0 及以上、iOS 12.0 及以上",
+      "clash": "支持",
+      "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+      "coupon": {
+        "code": "firefly",
+        "discount": "8 折",
+        "applies": "Lite、Plus、Blaze、Nova",
+        "excludes": "年付版",
+        "limit": "新用户专享"
+      },
+      "refund": "通过工单申请，以客服答复为准",
+      "trial": "无免费试用，可购买最低月付套餐体验",
+      "payment": "支付宝、USDT",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 12,
+      "name": "全球云",
+      "nameEn": "QuanQiu Cloud",
+      "url": "https://n3oplhjnm.quanqiugttt1.club/#/?code=dNDKX0yU",
+      "founded": "2026 年",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+      "line": "BGP 智能优化 + 专线出口；轻量版为 IPLC 专线",
+      "protocol": "VLESS、Shadowsocks",
+      "nodes": "香港 20、台湾 10、日本 10、新加坡 10、美国 10（其他地区需联系客服增加）",
+      "rate": "全节点 1x 倍率",
+      "support": "工单、Telegram",
+      "supportHours": "7×24 小时",
+      "plans": [
+        {
+          "name": "入门方案",
+          "data": "120 GB",
+          "dataGB": 120,
+          "monthly": "20",
+          "yearly": "192",
+          "limited": false
+        },
+        {
+          "name": "进阶方案",
+          "data": "300 GB",
+          "dataGB": 300,
+          "monthly": "40",
+          "yearly": "384",
+          "limited": false
+        },
+        {
+          "name": "高端方案",
+          "data": "700 GB",
+          "dataGB": 700,
+          "monthly": "100",
+          "yearly": "960",
+          "limited": false
+        },
+        {
+          "name": "商业方案",
+          "data": "1500 GB",
+          "dataGB": 1500,
+          "monthly": "180",
+          "yearly": "1728",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "轻量版（全 IPLC 专线）：59 GB/月，¥99/年"
+      ],
+      "dataPacks": [
+        "不限时轻量包：100 GB，¥100",
+        "不限时标准包：400 GB，¥360",
+        "不限时大容量包：800 GB，¥700"
+      ],
+      "devices": "不限同时在线设备数",
+      "systems": "Windows、macOS、iOS、Android、路由器",
+      "clash": "支持",
+      "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+      "coupon": {
+        "code": "qq88",
+        "discount": "8 折",
+        "applies": "BGP 智能优化·入门方案（120 GB/月，月付 ¥20）",
+        "excludes": "独享私人专线节点",
+        "limit": "新用户专享"
+      },
+      "refund": "以客服答复为准",
+      "trial": "需联系客服询问",
+      "payment": "支付宝、微信、USDT",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 13,
+      "name": "唯兔云",
+      "nameEn": "OnlyRabbit",
+      "url": "https://fast.v2yunvipaff.com/#/?code=j6Rl9xQZ",
+      "founded": "2025 年",
+      "regions": "香港、台湾、日本、新加坡、美国、马来西亚、欧洲，共 7 个地区，65 个节点",
+      "line": "全 IPLC 专线；年付加强专线为 IEPL；另有备用直连节点",
+      "protocol": "VLESS、Shadowsocks",
+      "nodes": "香港 20、台湾 10、日本 10、新加坡 10、美国 10、马来西亚 2、欧洲 3（欧洲为英国、德国、法国各 1 个）",
+      "rate": "全节点 1x 倍率",
+      "support": "在线客服",
+      "supportHours": "全天在线",
+      "plans": [
+        {
+          "name": "普通版",
+          "data": "150 GB",
+          "dataGB": 150,
+          "monthly": "19.9",
+          "yearly": "191.9",
+          "limited": false
+        },
+        {
+          "name": "进阶版",
+          "data": "200 GB",
+          "dataGB": 200,
+          "monthly": "29.9",
+          "yearly": "286.9",
+          "limited": false
+        },
+        {
+          "name": "专业版",
+          "data": "500 GB",
+          "dataGB": 500,
+          "monthly": "59.9",
+          "yearly": "547.9",
+          "limited": false
+        },
+        {
+          "name": "至尊版",
+          "data": "1000 GB",
+          "dataGB": 1000,
+          "monthly": "119.9",
+          "yearly": "1150.9",
+          "limited": false
+        },
+        {
+          "name": "节假日限时",
+          "data": "100 GB",
+          "dataGB": 100,
+          "monthly": "14.9",
+          "yearly": "149.9",
+          "limited": true
+        }
+      ],
+      "yearlySmall": [
+        "年付版限量款（全 IPLC 专线）：45 GB/月，¥79.9/年",
+        "年付加强专线（IEPL）：75 GB/月，¥120/年"
+      ],
+      "dataPacks": [
+        "永久不限时：100 GB，¥100",
+        "永久不限时：200 GB，¥160",
+        "永久不限时：500 GB，¥340（续费重置 9 折）"
+      ],
+      "devices": "不限同时在线设备数",
+      "systems": "Windows、macOS、iOS、Android",
+      "clash": "支持",
+      "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+      "coupon": {
+        "code": "rabbit",
+        "discount": "9 折",
+        "applies": "普通版、进阶版、专业版、至尊版",
+        "excludes": "年付版限量款、年付加强专线",
+        "limit": "新用户专享"
+      },
+      "refund": "依实际订单处理，不公布固定比例和期限",
+      "trial": "无免费试用，可购买普通版月付套餐体验",
+      "payment": "支付宝、微信、USDT",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 14,
+      "name": "灵猫网络",
+      "nameEn": "CivetNet",
+      "url": "https://vip02.civetaff.com/#/?code=V5tYYZpW",
+      "founded": "2026 年",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+      "line": "全 IPLC 专线",
+      "protocol": "Shadowsocks、VLESS",
+      "nodes": "香港 15、台湾 5、日本 10、新加坡 10、美国 10",
+      "rate": "全节点 1x 倍率",
+      "support": "在线客服、工单（增加节点需提交工单）",
+      "supportHours": "全天在线",
+      "plans": [
+        {
+          "name": "Small",
+          "data": "150 GB",
+          "dataGB": 150,
+          "monthly": "25",
+          "yearly": "195",
+          "limited": false
+        },
+        {
+          "name": "Big",
+          "data": "300 GB",
+          "dataGB": 300,
+          "monthly": "45",
+          "yearly": "295",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "年付小包：45 GB/月，¥85/年"
+      ],
+      "dataPacks": [],
+      "devices": "不限同时在线设备数",
+      "systems": "Windows、macOS、iOS、Android",
+      "clash": "支持",
+      "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+      "coupon": {
+        "code": "lingmao",
+        "discount": "8 折",
+        "applies": "Small、Big",
+        "excludes": "年付小包",
+        "limit": null
+      },
+      "refund": "未公布正式退款条款，需咨询客服",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 15,
+      "name": "跨界云",
+      "nameEn": "KuaJie",
+      "url": "https://vip02.kuajieaff.com/#/?code=RRYaGiux",
+      "founded": "2023 年",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+      "line": "IPLC 专线",
+      "protocol": "VLESS、Trojan、Shadowsocks",
+      "nodes": "香港 15、台湾 5、日本 10、新加坡 10、美国 10",
+      "rate": "所有节点 1x 倍率",
+      "support": "在线客服",
+      "supportHours": "上班时间可咨询",
+      "plans": [
+        {
+          "name": "轻云 Lite",
+          "data": "120 GB",
+          "dataGB": 120,
+          "monthly": "20",
+          "yearly": "192",
+          "limited": false
+        },
+        {
+          "name": "跃云 Leap",
+          "data": "330 GB",
+          "dataGB": 330,
+          "monthly": "40",
+          "yearly": "384",
+          "limited": false
+        },
+        {
+          "name": "凌云 Soar",
+          "data": "830 GB",
+          "dataGB": 830,
+          "monthly": "90",
+          "yearly": "864",
+          "limited": false
+        },
+        {
+          "name": "无界 Infinity",
+          "data": "1800 GB",
+          "dataGB": 1800,
+          "monthly": "130",
+          "yearly": "1248",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "跨界年付版：60 GB/月，¥96/年"
+      ],
+      "dataPacks": [],
+      "devices": "不限登录设备数",
+      "systems": "Windows 10 及以上、macOS 10.15 及以上、iOS 12.0 及以上、Android 5.0 及以上",
+      "clash": "支持",
+      "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+      "coupon": {
+        "code": "kuajie",
+        "discount": "8 折",
+        "applies": "全部周期套餐",
+        "excludes": null,
+        "limit": "新用户专享"
+      },
+      "refund": "可通过工单申请，以客服答复为准",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 16,
+      "name": "闪跃",
+      "nameEn": "FlashLeap",
+      "url": "https://vip02.flashleapaff.com/#/?code=lD8lLXqy",
+      "founded": "2026 年",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+      "line": "全 IPLC 专线",
+      "protocol": "VLESS",
+      "nodes": "香港 15、台湾 5、日本 10、新加坡 10、美国 10",
+      "rate": "全节点 1x 倍率",
+      "support": "在线客服、工单",
+      "supportHours": "工单 24 小时内回复",
+      "plans": [
+        {
+          "name": "闪动 Flicker",
+          "data": "150 GB",
+          "dataGB": 150,
+          "monthly": "24",
+          "yearly": "230",
+          "limited": false
+        },
+        {
+          "name": "飞跃 Leap",
+          "data": "300 GB",
+          "dataGB": 300,
+          "monthly": "44",
+          "yearly": "422",
+          "limited": false
+        },
+        {
+          "name": "瞬移 Teleport",
+          "data": "600 GB",
+          "dataGB": 600,
+          "monthly": "84",
+          "yearly": "806",
+          "limited": false
+        },
+        {
+          "name": "跃迁 Warp",
+          "data": "1000 GB",
+          "dataGB": 1000,
+          "monthly": "134",
+          "yearly": "1315",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "闪跃年付版：60 GB/月，¥96/年"
+      ],
+      "dataPacks": [],
+      "devices": "全套餐不限设备",
+      "systems": "Windows、macOS、iOS、Android、Linux",
+      "clash": "支持",
+      "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+      "coupon": {
+        "code": "shanyue",
+        "discount": "8 折",
+        "applies": "闪动、飞跃、瞬移、跃迁",
+        "excludes": "闪跃年付版",
+        "limit": null
+      },
+      "refund": "可通过工单申请，以客服答复为准",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信、USDT",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 17,
+      "name": "Sogo云",
+      "nameEn": "SOGO Cloud",
+      "url": "https://wzjc.sogoyunaff.cc/#/?code=NVvbkIIM",
+      "founded": "2026 年",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，55 个节点",
+      "line": "IEPL 专线 + 三网 BGP 优化",
+      "protocol": "VLESS、Shadowsocks",
+      "nodes": "香港 20、台湾 5、日本 10、新加坡 10、美国 10（其他地区需联系客服增加）",
+      "rate": "全节点 1x 倍率",
+      "support": "工单",
+      "supportHours": "24 小时在线客服",
+      "plans": [
+        {
+          "name": "基础版",
+          "data": "150 GB",
+          "dataGB": 150,
+          "monthly": "25",
+          "yearly": "250",
+          "limited": false
+        },
+        {
+          "name": "优选版",
+          "data": "350 GB",
+          "dataGB": 350,
+          "monthly": "45",
+          "yearly": "485",
+          "limited": false
+        },
+        {
+          "name": "强化版",
+          "data": "550 GB",
+          "dataGB": 550,
+          "monthly": "80",
+          "yearly": "850",
+          "limited": false
+        },
+        {
+          "name": "顶配版",
+          "data": "1100 GB",
+          "dataGB": 1100,
+          "monthly": "150",
+          "yearly": "1750",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "小包·年付版：60 GB/月，¥98/年"
+      ],
+      "dataPacks": [
+        "基础餐不限时版：120 GB，¥120",
+        "优选餐不限时版：250 GB，¥220",
+        "强化餐不限时版：500 GB，¥450",
+        "至尊餐不限时版：1000 GB，¥850"
+      ],
+      "devices": "不限同时在线设备数",
+      "systems": "Windows、macOS、iOS、Android、主流软路由",
+      "clash": "支持",
+      "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+      "coupon": {
+        "code": "SOGO10000",
+        "discount": "8 折",
+        "applies": "基础版（150 GB/月，月付 ¥25）",
+        "excludes": null,
+        "limit": null
+      },
+      "refund": "不支持退款",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信、USDT",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 18,
+      "name": "星岛梦",
+      "nameEn": "StarDream",
+      "url": "https://vip05.xdmaffvip.com/#/?code=hwCvKvoe",
+      "founded": "2025 年 10 月",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50+ 个节点",
+      "line": "IEPL / IPLC 专线",
+      "protocol": "Shadowsocks",
+      "nodes": "香港 20、台湾 5、日本 10、新加坡 10、美国 10",
+      "rate": "全节点 1x 倍率",
+      "support": "在线客服、工单",
+      "supportHours": "全天在线",
+      "plans": [
+        {
+          "name": "超量150G",
+          "data": "150 GB",
+          "dataGB": 150,
+          "monthly": "25",
+          "yearly": "240",
+          "limited": false
+        },
+        {
+          "name": "进阶300G",
+          "data": "300 GB",
+          "dataGB": 300,
+          "monthly": "50",
+          "yearly": "480",
+          "limited": false
+        },
+        {
+          "name": "闪光500G",
+          "data": "500 GB",
+          "dataGB": 500,
+          "monthly": "70",
+          "yearly": "699",
+          "limited": false
+        },
+        {
+          "name": "旗舰1T版",
+          "data": "1000 GB",
+          "dataGB": 1000,
+          "monthly": "130",
+          "yearly": "1249",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "贴心小包（全 IPLC 专线）：60 GB/月，¥96/年"
+      ],
+      "dataPacks": [
+        "永久不限时 100：100 GB，¥100",
+        "永久不限时 300：300 GB，¥300",
+        "永久不限时 1TB：1000 GB，¥600（续费 9 折）"
+      ],
+      "devices": "不限设备，电脑、手机、路由器可同时在线",
+      "systems": "Windows、macOS、iOS、Android",
+      "clash": "支持",
+      "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+      "coupon": {
+        "code": "nmw888",
+        "discount": "9 折",
+        "applies": "超量150G（150 GB/月，月付 ¥25）",
+        "excludes": "贴心小包",
+        "limit": "新用户专享"
+      },
+      "refund": "按订单及套餐条款执行，无固定无理由退款承诺",
+      "trial": "需联系客服询问能否试用",
+      "payment": "支付宝、微信、USDT",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 19,
+      "name": "光速云",
+      "nameEn": "LightSpeed",
+      "url": "https://eszqd.guangzssytt.cyou/#/?code=nnRRD56A",
+      "founded": "2020 年",
+      "regions": "香港、台湾、日本、新加坡、美国、马来西亚、英国、法国、德国、土耳其、泰国、巴西等，共 60+ 个节点",
+      "line": "周期套餐与 147 永久套餐为全 IEPL 专线，轻量B版为全 IPLC 专线，定制套餐为全 IPLC 专线接入",
+      "protocol": "VLESS、Shadowsocks",
+      "nodes": "香港 20、台湾 5、日本 10、新加坡 10、美国 10、马来西亚 2（其余地区官网未标数量）",
+      "rate": "全节点 1x 倍率，晚高峰不降速",
+      "support": "工单、Telegram",
+      "supportHours": "7×24 小时运维支持",
+      "plans": [
+        {
+          "name": "极速A版",
+          "data": "168 GB",
+          "dataGB": 168,
+          "monthly": "25",
+          "yearly": "179",
+          "limited": false
+        },
+        {
+          "name": "流光C版",
+          "data": "268 GB",
+          "dataGB": 268,
+          "monthly": "34",
+          "yearly": "249",
+          "limited": false
+        },
+        {
+          "name": "量子B版",
+          "data": "568 GB",
+          "dataGB": 568,
+          "monthly": "68",
+          "yearly": "667",
+          "limited": false
+        },
+        {
+          "name": "无界A版",
+          "data": "938 GB",
+          "dataGB": 938,
+          "monthly": "138",
+          "yearly": "998",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "轻量B版（全 IPLC 专线）：69 GB/月，¥99/年（从购买日起每 30 天自动刷新）"
+      ],
+      "dataPacks": [
+        "致敬斯诺克 147 永久 C 套餐：247 GB，¥147（一次性购买，不按周期刷新）"
+      ],
+      "devices": "不限设备，电脑、手机、路由器可同时在线",
+      "systems": "Windows、macOS、iOS、Android、Linux",
+      "clash": "支持",
+      "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
+      "coupon": {
+        "code": "AMM",
+        "discount": "8 折",
+        "applies": "极速A版（168 GB/月，月付 ¥25）",
+        "excludes": "年付；轻量B版、147 永久套餐官网标注不支持优惠打折",
+        "limit": "新用户专享"
+      },
+      "refund": "特殊商品不支持退款",
+      "trial": "无免费试用",
+      "payment": "支付宝、微信、USDT",
+      "verifiedAt": "2026-12-09"
+    },
+    {
+      "rank": 20,
+      "name": "神行加速",
+      "nameEn": "ShenXing（ShenXingYun）",
+      "url": "https://a01vipaff.shenxingaff.com/#/?code=jPcNagIs",
+      "founded": "2026 年 9 月",
+      "regions": "香港、台湾、日本、新加坡、美国，共 5 个地区，50+ 个节点",
+      "line": "IPLC 专线",
+      "protocol": "VLESS",
+      "nodes": "香港 20、台湾 10、日本 10、新加坡 10，另有美国节点",
+      "rate": "全节点 1x 倍率，晚高峰不限速",
+      "support": "面板内在线客服与工单、Telegram 交流群",
+      "supportHours": null,
+      "plans": [
+        {
+          "name": "神行·性价比包",
+          "data": "100 GB",
+          "dataGB": 100,
+          "monthly": "19.88",
+          "yearly": "190.88",
+          "limited": false
+        },
+        {
+          "name": "神行·基础包",
+          "data": "150 GB",
+          "dataGB": 150,
+          "monthly": "24.88",
+          "yearly": "238.88",
+          "limited": false
+        },
+        {
+          "name": "神行·进阶包",
+          "data": "300 GB",
+          "dataGB": 300,
+          "monthly": "38.88",
+          "yearly": "373.88",
+          "limited": false
+        },
+        {
+          "name": "神行·尊享包",
+          "data": "666 GB",
+          "dataGB": 666,
+          "monthly": "68.88",
+          "yearly": "661.88",
+          "limited": false
+        }
+      ],
+      "yearlySmall": [
+        "神行·年付特惠版：60 GB/月，¥96/年（折合 ¥8/月；不参与 7 折优惠）"
+      ],
+      "dataPacks": [
+        "神行·不限时小包：100 GB，¥99",
+        "神行·不限时大包：333 GB，¥298",
+        "神行·不限时至尊包：555 GB，¥489"
+      ],
+      "devices": "全部套餐不限设备",
+      "systems": "Windows、macOS、Android（官方客户端），iOS（通过 Nextin）",
+      "clash": "支持",
+      "subscription": "订阅链接不在用户中心直接显示，需联系客服获取对应的订阅链接",
+      "coupon": {
+        "code": "sx0077",
+        "discount": "7 折",
+        "applies": "神行·性价比包、基础包、进阶包、尊享包",
+        "excludes": "神行·年付特惠版、不限时流量包",
+        "limit": "新客专享（请勿与客户端识别码 xs0077 混淆）"
+      },
+      "refund": "退款条款未公开",
+      "trial": "不提供免费试用，可购买 ¥19.88/月、100 GB 的性价比包付费体验",
+      "payment": "支付宝、微信支付、USDT",
+      "verifiedAt": "2026-12-09"
+    }
+  ]
+}

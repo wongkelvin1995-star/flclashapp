@@ -1,0 +1,14 @@
+---
+// 本站独立设计的几何流线标识：两条流线分别抽象自字母 F 与 C。与上游应用图标及任何第三方站点无关。
+interface Props {
+  size?: number;
+}
+const { size = 32 } = Astro.props;
+---
+
+<svg class="logo-mark" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect width="64" height="64" rx="16" fill="#6949DC"></rect>
+  <path d="M17 47V24a7 7 0 0 1 7-7h6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+  <path d="M17 32h8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"></path>
+  <path d="M49 26a9 9 0 1 0 0 12" fill="none" stroke="#D9D0FF" stroke-width="6" stroke-linecap="round"></path>
+</svg>

@@ -1,0 +1,33 @@
+name: Release watch
+
+# 定期核对上游 GitHub Releases 与本仓库的快照是否一致。
+# 只读取公开的发布元数据，不下载安装包，不自动修改仓库：
+# 发现新版本时让本次运行失败，以邮件通知维护者人工更新（摘要与页面说明需要人写）。
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Compare snapshot with upstream
+        env:
+          # 使用工作流自带的只读令牌提高 API 限额；不需要也不应配置个人令牌。
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/update-releases.mjs --check --strict
+      - name: Check external links
+        if: always()
+        run: |
+          npm ci
+          npm run build
+          npm run check:links:external

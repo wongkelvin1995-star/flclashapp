@@ -1,0 +1,140 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import DeviceChooser from '@/components/DeviceChooser.astro';
+import VersionCard from '@/components/VersionCard.astro';
+import { UPSTREAM } from '@/config/site';
+import { breadcrumbsFor, staticPage } from '@/lib/pages';
+import { breadcrumbSchema, softwareSchema, webPageSchema } from '@/lib/schema';
+import { archLabel, assetsFor, formatDate, formatSize, kindLabel, releases, stable, PLATFORM_LABEL, type Platform } from '@/lib/releases';
+
+const page = staticPage('/download/');
+const crumbs = breadcrumbsFor(page);
+const schemas = [webPageSchema(page), breadcrumbSchema(crumbs), softwareSchema()];
+
+const platformPages: { platform: Platform; href: string; req: string; diff: string }[] = [
+  { platform: 'android', href: '/download/android/', req: '以上游发布页说明为准', diff: '三种架构的 APK；也可通过上游 F-Droid 仓库安装与更新' },
+  { platform: 'windows', href: '/download/windows/', req: 'Windows 10 及以上', diff: '安装版与便携版；虚拟网卡依赖 Helper 服务' },
+  { platform: 'macos', href: '/download/macos/', req: 'macOS 12 及以上', diff: '未经 Apple 公证，首次打开需手动放行；可用 Homebrew' },
+  { platform: 'linux', href: '/download/linux/', req: 'x64 或 ARM64 的桌面发行版', diff: '三种包格式；托盘图标在 GNOME 下需要扩展' },
+];
+---
+
+<BaseLayout title={page.title} description={page.description} path={page.path} schemas={schemas}>
+  <div class="container doc-shell">
+    <Breadcrumbs crumbs={crumbs} />
+    <header class="page-head">
+      <h1>{page.h1}</h1>
+      <p class="lede">
+        这里汇总 FLClash 各系统安装包的选择方法与上游下载入口。本站不托管任何文件：表格里的链接全部指向
+        <a href={UPSTREAM.releases} rel="noopener">concord-net/FlClash 的 GitHub 发布页</a>，并注明我们最近一次核验的日期。
+      </p>
+    </header>
+
+    <section class="section" aria-labelledby="dl-version" style="padding-top:16px">
+      <h2 id="dl-version">当前稳定版</h2>
+      <VersionCard />
+    </section>
+
+    <section class="section" aria-labelledby="dl-chooser" style="padding-top:0">
+      <h2 id="dl-chooser">设备选择器</h2>
+      <p>先选系统，再对照“你的情况”找到推荐的包。不确定处理器架构时，表格上方有各系统的查看方法。</p>
+      <DeviceChooser idPrefix="dl" />
+    </section>
+
+    <section class="section" aria-labelledby="dl-platforms" style="padding-top:0">
+      <h2 id="dl-platforms">各平台下载页</h2>
+      <p>四个平台的安装方式、系统要求和常见问题各不相同，分别写在独立页面里。</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="各平台下载页概览">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">平台</th>
+              <th scope="col">系统要求（上游说明）</th>
+              <th scope="col">这个平台的特别之处</th>
+              <th scope="col">可识别的安装包</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              platformPages.map((p) => (
+                <tr>
+                  <th scope="row"><a href={p.href}>FLClash {PLATFORM_LABEL[p.platform]} 下载</a></th>
+                  <td>{p.req}</td>
+                  <td>{p.diff}</td>
+                  <td>{stable ? `${assetsFor(p.platform).length} 个` : '见上游发布页'}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {
+      stable && stable.assets.length > 0 && (
+        <section class="section" aria-labelledby="dl-all" style="padding-top:0">
+          <h2 id="dl-all">{stable.tag} 全部安装包一览</h2>
+          <p class="asset-meta">
+            上游发布于 <time datetime={stable.publishedAt}>{formatDate(stable.publishedAt)}</time>（UTC）· 本站核验于{' '}
+            <time datetime={releases.verifiedAt}>{formatDate(releases.verifiedAt)}</time> · 共 {stable.assets.length} 个文件。校验值见各平台页。
+          </p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="全部安装包列表">
+            <table class="asset-table">
+              <thead>
+                <tr>
+                  <th scope="col">文件（链接到上游）</th>
+                  <th scope="col">平台</th>
+                  <th scope="col">架构</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">大小</th>
+                </tr>
+              </thead>
+              <tbody>
+                {stable.assets.map((a) => (
+                  <tr>
+                    <th scope="row"><a href={a.url} rel="noopener">{a.name}</a></th>
+                    <td>{PLATFORM_LABEL[a.platform]}</td>
+                    <td>{archLabel(a)}</td>
+                    <td>{kindLabel(a)}</td>
+                    <td>{formatSize(a.size)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section" aria-labelledby="dl-safe" style="padding-top:0">
+      <h2 id="dl-safe">下载前后要做的三件事</h2>
+      <ul class="grid grid-3">
+        <li class="card">
+          <h3>确认来源</h3>
+          <p>上游仓库已从 chen08209/FlClash 迁到 concord-net/FlClash，旧地址会自动跳转。其他域名上的“官网下载”都不是上游渠道。</p>
+          <a class="text-link" href="/official-links/">官方项目入口核对</a>
+        </li>
+        <li class="card">
+          <h3>核对校验值</h3>
+          <p>每个发布都附带 SHA256SUMS 文件。下载后计算文件的 SHA-256 并比对，可以发现下载损坏或被替换的文件。</p>
+          <a class="text-link" href="/guide/verify-download/">安装包校验指南</a>
+        </li>
+        <li class="card">
+          <h3>了解版本差异</h3>
+          <p>v0.9.6 起内核换成 Concord，个别旧配置写法不再生效。升级前先看版本记录，并做一次备份。</p>
+          <a class="text-link" href="/versions/">版本记录</a>
+          <span aria-hidden="true"> · </span>
+          <a class="text-link" href="/guide/backup/">备份与迁移</a>
+        </li>
+      </ul>
+      <p style="margin-top:20px">
+        安装时遇到问题，见<a href="/troubleshooting/install-failed/">FLClash 安装失败：系统与包架构检查</a>；装好之后的下一步是<a href="/guide/">使用教程</a>。
+      </p>
+    </section>
+
+    <p class="doc-feedback">
+      版本信息与上游不一致？请到<a href="/contact/">联系与纠错</a>页告诉我们。本站为独立维护的中文资料站，<a href="/about/">不是 FlClash 官方网站</a>。
+    </p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,138 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AssetTable from '@/components/AssetTable.astro';
+import ContactBox from '@/components/ContactBox.astro';
+import { SITE } from '@/config/site';
+import { breadcrumbsFor, docToMeta, getPageMap, type DocEntry } from '@/lib/pages';
+import { articleSchema, breadcrumbSchema, softwareSchema, webPageSchema } from '@/lib/schema';
+import { formatDate } from '@/lib/releases';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+interface Props {
+  entry: DocEntry;
+  headings: Heading[];
+}
+const { entry, headings } = Astro.props;
+const d = entry.data;
+const meta = docToMeta(entry);
+const crumbs = breadcrumbsFor(meta);
+const pageMap = await getPageMap();
+
+const related = d.related.map((p) => {
+  const target = pageMap.get(p);
+  if (!target) throw new Error(`${d.path} 的 related 指向不存在的页面：${p}`);
+  return target;
+});
+
+const toc = [
+  ...(d.assetPlatform ? [{ depth: 2, slug: `assets-${d.assetPlatform}`, text: '当前稳定版安装包' }] : []),
+  ...(d.contactBox ? [{ depth: 2, slug: 'contact-channel', text: '联系方式' }] : []),
+  ...headings.filter((h) => h.depth === 2),
+  ...(d.sources.length ? [{ depth: 2, slug: 'sources', text: '资料来源' }] : []),
+  ...(related.length ? [{ depth: 2, slug: 'related', text: '相关页面' }] : []),
+];
+
+const schemas: Record<string, unknown>[] = [webPageSchema(meta), breadcrumbSchema(crumbs)];
+if (d.article) schemas.push(articleSchema(meta));
+if (d.assetPlatform) schemas.push(softwareSchema());
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  path={d.path}
+  ogType={d.article ? 'article' : 'website'}
+  schemas={schemas}
+  published={meta.published}
+  updated={meta.updated}
+>
+  <div class="container doc-shell">
+    <Breadcrumbs crumbs={crumbs} />
+    <div class="doc-grid">
+      <aside class="doc-aside" aria-label="本页目录">
+        <nav class="toc" aria-labelledby="toc-title">
+          <p class="toc-title" id="toc-title">本页目录</p>
+          <ol>
+            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="doc">
+        <header class="doc-header">
+          <h1>{d.h1}</h1>
+          <dl class="doc-facts">
+            <div><dt>适用平台</dt><dd>{d.platforms}</dd></div>
+            <div><dt>适用版本</dt><dd>{d.appliesTo}</dd></div>
+            <div><dt>读完能做到</dt><dd>{d.goal}</dd></div>
+            <div>
+              <dt>更新与核验</dt>
+              <dd>
+                <time datetime={meta.updated.toISOString()}>{formatDate(meta.updated)}</time> · {SITE.editor}
+              </dd>
+            </div>
+          </dl>
+        </header>
+
+        <details class="toc-mobile">
+          <summary>本页目录</summary>
+          <ol>
+            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ol>
+        </details>
+
+        {d.assetPlatform && <AssetTable platform={d.assetPlatform} />}
+        {d.contactBox && <ContactBox />}
+
+        <div class="prose">
+          <slot />
+        </div>
+
+        {
+          d.sources.length > 0 && (
+            <section class="doc-sources" aria-labelledby="sources">
+              <h2 id="sources">资料来源</h2>
+              <p>本页依据下列公开资料整理，核验日期为 {formatDate(d.updated)}。上游内容变化后，请以原始页面为准。</p>
+              <ul>
+                {d.sources.map((s) => (
+                  <li>
+                    <a href={s.url} rel="noopener">{s.label}</a>
+                    {s.note && <span class="source-note">：{s.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          related.length > 0 && (
+            <section class="doc-related" aria-labelledby="related">
+              <h2 id="related">相关页面</h2>
+              <ul class="card-list">
+                {related.map((r) => (
+                  <li>
+                    <a class="card-link" href={r.path}>
+                      <span class="card-title">{r.h1}</span>
+                      <span class="card-desc">{r.description}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        <p class="doc-feedback">
+          本页内容有误或已经过时？请到<a href="/contact/">联系与纠错</a>页告诉我们，核实后会更新并注明日期。本站为独立维护的中文资料站，
+          <a href="/about/">不是 FlClash 官方网站</a>。
+        </p>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

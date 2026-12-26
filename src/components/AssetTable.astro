@@ -1,0 +1,111 @@
+---
+// 某个平台的安装包表。数据全部来自 src/data/releases.json（上游 GitHub Releases 的核验快照）。
+// 没有快照或该平台没有可识别的文件时，只给出官方发布页入口，不显示任何版本号。
+import { UPSTREAM } from '@/config/site';
+import {
+  assetsFor,
+  archLabel,
+  fitLabel,
+  formatDate,
+  formatSize,
+  kindLabel,
+  releases,
+  stable,
+  PLATFORM_LABEL,
+  type Platform,
+} from '@/lib/releases';
+
+interface Props {
+  platform: Platform;
+  showHash?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+const { platform, showHash = true, headingLevel: H = 'h2' } = Astro.props;
+const assets = assetsFor(platform);
+const label = PLATFORM_LABEL[platform];
+---
+
+<section class="asset-block" aria-labelledby={`assets-${platform}`}>
+  {
+    stable && assets.length > 0 ? (
+      <>
+        <H id={`assets-${platform}`}>
+          {label} 安装包（FlClash {stable.tag} 稳定版）
+        </H>
+        <p class="asset-meta">
+          上游发布于 <time datetime={stable.publishedAt}>{formatDate(stable.publishedAt)}</time>（UTC）· 本站核验于{' '}
+          <time datetime={releases.verifiedAt}>{formatDate(releases.verifiedAt)}</time> · 来源：
+          <a href={stable.releaseUrl} rel="noopener">GitHub 发布页 {stable.tag}</a>
+        </p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label={`${label} 安装包列表`}>
+          <table class="asset-table">
+            <thead>
+              <tr>
+                <th scope="col">文件（链接到上游）</th>
+                <th scope="col">架构</th>
+                <th scope="col">类型</th>
+                <th scope="col">大小</th>
+                <th scope="col">适合</th>
+              </tr>
+            </thead>
+            <tbody>
+              {assets.map((a) => (
+                <tr>
+                  <th scope="row">
+                    <a href={a.url} rel="noopener">
+                      {a.name}
+                    </a>
+                  </th>
+                  <td>{archLabel(a)}</td>
+                  <td>{kindLabel(a)}</td>
+                  <td>{formatSize(a.size)}</td>
+                  <td>{fitLabel(a)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {showHash && (
+          <details class="hash-details">
+            <summary>查看上游提供的 SHA-256 校验值</summary>
+            <p>
+              下列数值取自 GitHub 发布接口，并与上游的{' '}
+              {stable.checksumUrl ? (
+                <a href={stable.checksumUrl} rel="noopener">
+                  SHA256SUMS 文件
+                </a>
+              ) : (
+                'SHA256SUMS 文件'
+              )}
+              一致（核验日期同上）。下载后请按<a href="/guide/verify-download/">安装包校验指南</a>自行比对，并以发布页为准。
+            </p>
+            <dl class="hash-list">
+              {assets.map((a) => (
+                <>
+                  <dt>{a.name}</dt>
+                  <dd>
+                    <code>{a.sha256 ?? '上游未提供'}</code>
+                  </dd>
+                </>
+              ))}
+            </dl>
+          </details>
+        )}
+        <p class="asset-note">
+          本站不托管、不重新打包任何文件。若上面的版本与
+          <a href={UPSTREAM.latest} rel="noopener">上游最新发布页</a>不一致，请以上游为准，并欢迎
+          <a href="/contact/">告诉我们</a>。
+        </p>
+      </>
+    ) : (
+      <>
+        <H id={`assets-${platform}`}>{label} 安装包</H>
+        <p class="notice">
+          本站当前没有已核验的 {label} 安装包信息。请直接前往
+          <a href={UPSTREAM.latest} rel="noopener">上游最新发布页</a>
+          ，按文件名中的平台与架构选择。
+        </p>
+      </>
+    )
+  }
+</section>

@@ -1,0 +1,163 @@
+---
+// 设备选择器：纯 HTML + CSS（单选按钮与 :has()），不运行脚本、不读取任何设备信息。
+// 未选择、或浏览器不支持 :has() 时，五个面板全部展开，仍可完整浏览。
+import { UPSTREAM } from '@/config/site';
+import { findAsset, stable, type Platform } from '@/lib/releases';
+
+interface Props {
+  idPrefix?: string;
+}
+const { idPrefix = 'pick' } = Astro.props;
+
+interface Row {
+  when: string;
+  arch: string;
+  kind: string;
+  pick: string;
+  why: string;
+}
+interface Panel {
+  os: Platform | 'ios';
+  label: string;
+  title: string;
+  how: string;
+  rows: Row[];
+  href: string;
+  linkText: string;
+}
+
+const panels: Panel[] = [
+  {
+    os: 'android',
+    label: 'Android',
+    title: 'Android：按处理器架构选 APK',
+    how: '不确定架构时，先选 arm64；安装时提示“不兼容”再换 armv7。',
+    rows: [
+      { when: '近几年的手机或平板', arch: 'arm64', kind: 'apk', pick: 'arm64 APK', why: '上游说明“绝大多数手机选 arm64”' },
+      { when: '较早的 32 位设备', arch: 'armv7', kind: 'apk', pick: 'armv7 APK', why: '32 位 ARM 系统无法安装 arm64 包' },
+      { when: '电脑上的 Android 模拟器等 x86_64 环境', arch: 'amd64', kind: 'apk', pick: 'amd64（x86_64）APK', why: '处理器不是 ARM 架构' },
+    ],
+    href: '/download/android/',
+    linkText: 'Android 下载与安装说明',
+  },
+  {
+    os: 'windows',
+    label: 'Windows',
+    title: 'Windows：先分处理器，再选安装版或便携版',
+    how: '在“设置 → 系统 → 系统信息”的“系统类型”里查看是基于 x64 还是 ARM 的处理器。',
+    rows: [
+      { when: 'Intel / AMD 处理器，日常使用', arch: 'amd64', kind: 'setup', pick: 'x64 安装版 .exe', why: '安装到系统，更新与卸载都走标准流程' },
+      { when: 'Intel / AMD 处理器，不想安装', arch: 'amd64', kind: 'portable', pick: 'x64 便携版 .zip', why: '解压即用，适合临时使用或放在移动硬盘' },
+      { when: '骁龙等 ARM 处理器的笔记本', arch: 'arm64', kind: 'setup', pick: 'ARM64 安装版 .exe', why: '上游说明“ARM 架构笔记本选 ARM64”' },
+    ],
+    href: '/download/windows/',
+    linkText: 'Windows 下载与安装说明',
+  },
+  {
+    os: 'macos',
+    label: 'macOS',
+    title: 'macOS：按芯片选 DMG',
+    how: '点左上角苹果菜单 →“关于本机”：显示“芯片 Apple M…”选 Apple 芯片版，显示“处理器 Intel…”选 Intel 版。',
+    rows: [
+      { when: 'M 系列等 Apple 芯片', arch: 'arm64', kind: 'dmg', pick: 'arm64 DMG', why: '原生运行，无需转译' },
+      { when: 'Intel 处理器的 Mac', arch: 'amd64', kind: 'dmg', pick: 'amd64 DMG', why: 'Intel 机型无法运行 arm64 应用' },
+    ],
+    href: '/download/macos/',
+    linkText: 'macOS 下载与首次打开说明',
+  },
+  {
+    os: 'linux',
+    label: 'Linux',
+    title: 'Linux：先分发行版的包格式，再分架构',
+    how: '终端运行 uname -m：x86_64 对应 amd64，aarch64 对应 arm64。',
+    rows: [
+      { when: 'Debian、Ubuntu 及衍生版', arch: 'amd64', kind: 'deb', pick: '.deb', why: '由系统包管理器安装与卸载' },
+      { when: 'Fedora、openSUSE 等', arch: 'amd64', kind: 'rpm', pick: '.rpm', why: '由系统包管理器安装与卸载' },
+      { when: '其他发行版，或不想安装系统包', arch: 'amd64', kind: 'appimage', pick: 'AppImage', why: '单文件，赋予执行权限后直接运行' },
+    ],
+    href: '/download/linux/',
+    linkText: 'Linux 下载与安装说明',
+  },
+];
+
+function assetFor(os: Panel['os'], r: Row) {
+  return os === 'ios' ? undefined : findAsset(os, r.arch, r.kind);
+}
+---
+
+<div class="chooser">
+  <fieldset class="chooser-os">
+    <legend>选择你的系统</legend>
+    <div class="chooser-options">
+      {
+        [...panels.map((p) => ({ os: p.os, label: p.label })), { os: 'ios', label: 'iPhone / iPad' }].map((o) => (
+          <label class="chooser-option">
+            <input type="radio" name={`${idPrefix}-os`} value={o.os} data-os={o.os} />
+            <span>{o.label}</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div class="chooser-panels">
+    {
+      panels.map((p) => (
+        <section class="chooser-panel" data-os={p.os} aria-labelledby={`${idPrefix}-${p.os}`}>
+          <h3 id={`${idPrefix}-${p.os}`}>{p.title}</h3>
+          <p class="chooser-how">{p.how}</p>
+          <div class="table-wrap" tabindex="0" role="region" aria-label={`${p.label} 安装包推荐`}>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">你的情况</th>
+                  <th scope="col">推荐的包</th>
+                  <th scope="col">原因</th>
+                </tr>
+              </thead>
+              <tbody>
+                {p.rows.map((r) => {
+                  const a = assetFor(p.os, r);
+                  return (
+                    <tr>
+                      <th scope="row">{r.when}</th>
+                      <td>
+                        {a ? (
+                          <a href={a.url} rel="noopener">
+                            {r.pick}
+                          </a>
+                        ) : (
+                          r.pick
+                        )}
+                      </td>
+                      <td>{r.why}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p class="chooser-links">
+            <a class="text-link" href={p.href}>
+              {p.linkText}
+            </a>
+            <span aria-hidden="true"> · </span>
+            <a href={stable?.releaseUrl ?? UPSTREAM.latest} rel="noopener">
+              上游发布页{stable ? `（${stable.tag}）` : ''}
+            </a>
+          </p>
+        </section>
+      ))
+    }
+    <section class="chooser-panel" data-os="ios" aria-labelledby={`${idPrefix}-ios`}>
+      <h3 id={`${idPrefix}-ios`}>iPhone / iPad：上游没有 iOS 安装包</h3>
+      <p>
+        截至本站核验时，上游仓库的说明与发布页只列出 Android、Windows、macOS 和 Linux 四个平台，没有 iOS 版本，也没有 App Store 条目。任何自称“FLClash iOS 版”的安装包或描述文件都不是上游发布的。
+      </p>
+      <p class="chooser-links">
+        <a class="text-link" href="/guide/ios/">FLClash 有 iOS 版本吗？详细说明</a>
+      </p>
+    </section>
+  </div>
+  <p class="chooser-privacy">选择只在你的浏览器里切换显示内容，不会发送到任何服务器。</p>
+</div>

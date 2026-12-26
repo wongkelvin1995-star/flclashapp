@@ -1,0 +1,22 @@
+# Cloudflare Pages 静态跳转。格式：来源 目标 状态码
+# 只为“同一意图的常见别名路径”保留 301，不创建近似页面。
+/downloads            /download/                         301
+/downloads/           /download/                         301
+/download/mac         /download/macos/                   301
+/download/mac/        /download/macos/                   301
+/download/win         /download/windows/                 301
+/download/win/        /download/windows/                 301
+/download/apk         /download/android/                 301
+/download/apk/        /download/android/                 301
+/tutorial             /guide/                            301
+/tutorial/            /guide/                            301
+/faq                  /troubleshooting/                  301
+/faq/                 /troubleshooting/                  301
+/changelog            /versions/                         301
+/changelog/           /versions/                         301
+/official             /official-links/                   301
+/official/            /official-links/                   301
+/feed                 /rss.xml                           301
+/feed/                /rss.xml                           301
+/sitemap              /sitemap.xml                       301
+/sitemap/             /sitemap.xml                       301

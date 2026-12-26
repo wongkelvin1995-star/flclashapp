@@ -1,0 +1,40 @@
+---
+import Logo from '@/components/Logo.astro';
+import { FOOTER_GROUPS, SITE, UPSTREAM } from '@/config/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label={`${SITE.name} 首页`}>
+          <Logo size={28} />
+          <span class="brand-name">{SITE.name}</span>
+        </a>
+        <p>
+          本站是独立维护的中文资料站，不是 FlClash 项目的开发者、发布者或官方镜像，也不托管任何安装包。下载链接均指向上游
+          <a href={UPSTREAM.releases} rel="noopener">GitHub 发布页</a>。
+        </p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        {
+          FOOTER_GROUPS.map((g) => (
+            <div class="footer-col">
+              <h2>{g.title}</h2>
+              <ul>
+                {g.links.map((l) => (
+                  <li>
+                    <a href={l.href}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+    <p class="footer-legal">
+      FlClash 是其上游项目的名称，以 GPL-3.0 协议开源；本站与该项目无隶属关系。请在遵守所在地法律法规的前提下使用网络工具。
+    </p>
+  </div>
+</footer>

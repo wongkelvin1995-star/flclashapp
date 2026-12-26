@@ -1,0 +1,52 @@
+{
+  "v0.9.7": {
+    "kernel": "Concord（Rust）",
+    "summary": "Concord 内核上的第二个稳定版，以修复和配置校验收紧为主。",
+    "highlights": [
+      "配置校验更严格：规则或出口映射引用了不存在的代理时，配置会被拒绝，而不是悄悄回退；配置应用失败时连接被拒绝，而不是改走直连。",
+      "下拉即可更新订阅或刷新代理页；未变化的订阅资源不再重复下载。",
+      "修复部分订阅节点连不上的问题（ws REALITY、trojan over ws、ECH、SSH 主机密钥等），以及网络切换后部分连接中断的问题。",
+      "Android：可自定义 VPN 地址；修复 32 位 ARM 设备上的内核问题；应用内更新会先申请“安装应用”权限。",
+      "Windows：修复覆盖旧版本升级后 Helper 服务残留导致的虚拟网卡授权失败；修复开启 Teredo 时连接每 30 秒中断。",
+      "桌面 Linux：支持 TUN auto-redirect；修复 KDE Plasma（Wayland）下图标显示。"
+    ]
+  },
+  "v0.9.6": {
+    "kernel": "Concord（Rust）",
+    "summary": "内核由 Go 语言的 Clash.Meta（mihomo）更换为 Rust 编写的 Concord，是近期影响最大的一次更新。",
+    "highlights": [
+      "新内核读取已有的 Clash 配置；不支持的节点或选项会被搁置并给出警告，不再让整份配置失败。",
+      "所有平台内置 Rust 实现的 TUN 栈，新增 smart 策略组。",
+      "新增内置 Tailscale、MITM 模块导入（Surge、Loon、Quantumult X 格式）与按应用、域名、节点统计的流量用量。",
+      "请求页可查看每条请求的路由与时间线。"
+    ],
+    "breaking": [
+      "Go 内核被移除：使用 relay 策略组（改用 dialer-proxy）、仅 sing-shadowsocks2 支持的 Shadowsocks 加密方式、或 smart 组 LightGBM 选项的配置，会带警告加载并跳过这些条目。",
+      "外部面板不能再重启或升级内核（不再提供 /restart 与 /upgrade）。"
+    ]
+  },
+  "v0.9.5": {
+    "kernel": "mihomo（Clash.Meta，Go）",
+    "summary": "最后一个使用 Go 内核的稳定版，以界面与更新机制调整为主。",
+    "highlights": [
+      "“连接”改为“请求”页：可筛选全部、活动、失败的连接，并显示失败原因。",
+      "可在“关于”页选择更新渠道（正式版或预览版）；macOS 支持应用内安装更新。",
+      "日志等级可在日志页直接设置；桌面端日志入口移到“工具”。"
+    ]
+  },
+  "v0.9.5-rs.2+1": {
+    "kernel": "Concord（Rust，预览）",
+    "summary": "Concord 内核的第二个预览版，属于预发布渠道。",
+    "highlights": ["修复预览期间的订阅下载 403、macOS TUN 无法创建等问题。"]
+  },
+  "v0.9.5-rs.1": {
+    "kernel": "Concord（Rust，预览）",
+    "summary": "首个基于 Concord 内核的预览版，属于预发布渠道。",
+    "highlights": ["首次以 Concord 内核构建，并带来 HTTPS 解密与改写模块。"]
+  },
+  "v0.9.4": {
+    "kernel": "mihomo v1.19.34（Go）",
+    "summary": "Go 内核时期的维护更新。",
+    "highlights": ["内核更新到 mihomo v1.19.34；启动失败或内核丢失时会显示原因。"]
+  }
+}

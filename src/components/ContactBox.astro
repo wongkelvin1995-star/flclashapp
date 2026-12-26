@@ -1,0 +1,23 @@
+---
+// 联系方式由部署环境变量 PUBLIC_CONTACT_EMAIL 提供，仓库中不写入任何真实邮箱。
+// 未配置时如实说明，并由 scripts/check-seo.mjs 作为“上线前必须处理”的事项报告。
+const email = (import.meta.env.PUBLIC_CONTACT_EMAIL ?? '').trim();
+const valid = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(email);
+---
+
+<section class="contact-box card" aria-labelledby="contact-channel" data-contact-configured={valid ? 'true' : 'false'}>
+  <h2 id="contact-channel">联系方式</h2>
+  {
+    valid ? (
+      <p>
+        纠错与反馈邮箱：<a href={`mailto:${email}`}>{email}</a>
+        。请在邮件标题里写明页面地址，正文按下面的说明提供信息。
+      </p>
+    ) : (
+      <p>
+        本站的纠错邮箱尚未公布。站点正式上线后，联系方式会显示在这里。在此之前，软件本身的问题请反馈到上游的
+        <a href="https://github.com/concord-net/FlClash/issues" rel="noopener">GitHub Issues</a>。
+      </p>
+    )
+  }
+</section>

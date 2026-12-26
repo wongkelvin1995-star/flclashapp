@@ -1,0 +1,63 @@
+---
+// 版本信息卡：只显示核验过的真实字段；没有快照时只显示官方发布页入口。
+import { UPSTREAM } from '@/config/site';
+import { formatDate, prerelease, releaseNotes, releases, stable } from '@/lib/releases';
+
+const note = stable ? releaseNotes[stable.tag] : undefined;
+---
+
+<div class="version-card">
+  {
+    stable ? (
+      <>
+        <div class="version-main">
+          <p class="eyebrow">当前稳定版</p>
+          <p class="version-number">
+            FlClash <strong>{stable.tag}</strong>
+          </p>
+          {note && <p class="version-summary">{note.summary}</p>}
+        </div>
+        <dl class="version-facts">
+          <div>
+            <dt>上游发布日期</dt>
+            <dd>
+              <time datetime={stable.publishedAt}>{formatDate(stable.publishedAt)}</time>（UTC）
+            </dd>
+          </div>
+          <div>
+            <dt>本站核验日期</dt>
+            <dd>
+              <time datetime={releases.verifiedAt}>{formatDate(releases.verifiedAt)}</time>
+            </dd>
+          </div>
+          {note && (
+            <div>
+              <dt>内核</dt>
+              <dd>{note.kernel}</dd>
+            </div>
+          )}
+          <div>
+            <dt>预览版</dt>
+            <dd>{prerelease ? `${prerelease.tag}（${formatDate(prerelease.publishedAt)}）` : '核验时没有比稳定版更新的预览版'}</dd>
+          </div>
+          <div>
+            <dt>来源</dt>
+            <dd>
+              <a href={stable.releaseUrl} rel="noopener">
+                GitHub 发布页
+              </a>
+            </dd>
+          </div>
+        </dl>
+        <p class="version-foot">
+          版本会继续更新，本卡片只代表核验当日的状态。请以<a href={UPSTREAM.latest} rel="noopener">上游最新发布页</a>为准，
+          <a href="/versions/">查看版本记录</a>。
+        </p>
+      </>
+    ) : (
+      <p class="notice">
+        本站暂时没有已核验的版本快照。请前往<a href={UPSTREAM.latest} rel="noopener">上游最新发布页</a>查看当前版本。
+      </p>
+    )
+  }
+</div>

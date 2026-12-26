@@ -1,0 +1,410 @@
+{
+  "repository": "concord-net/FlClash",
+  "repositoryUrl": "https://github.com/concord-net/FlClash",
+  "description": "A multi-platform proxy client based on ClashMeta,simple and easy to use, open-source and ad-free.",
+  "license": "GPL-3.0",
+  "homepage": "https://concord-net.github.io/FlClash/",
+  "legacyRedirect": {
+    "from": "chen08209/FlClash",
+    "resolvedTo": "concord-net/FlClash",
+    "checkedAt": "2026-12-24T08:28:05.040Z"
+  },
+  "sourceUrl": "https://api.github.com/repos/concord-net/FlClash/releases",
+  "releasesUrl": "https://github.com/concord-net/FlClash/releases",
+  "latestUrl": "https://github.com/concord-net/FlClash/releases/latest",
+  "verifiedAt": "2026-12-24T08:28:05.041Z",
+  "stable": {
+    "channel": "stable",
+    "version": "0.9.7",
+    "tag": "v0.9.7",
+    "publishedAt": "2026-12-20T19:27:15Z",
+    "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7",
+    "checksumUrl": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-SHA256SUMS",
+    "assets": [
+      {
+        "platform": "android",
+        "arch": "amd64",
+        "kind": "apk",
+        "name": "FlClash-0.9.7-android-amd64.apk",
+        "size": 51887588,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-amd64.apk",
+        "sha256": "a23b66c6728c21e57736a3078ced6ac3116ade52fdd92ee62e906143f2c669d8"
+      },
+      {
+        "platform": "android",
+        "arch": "arm64",
+        "kind": "apk",
+        "name": "FlClash-0.9.7-android-arm64.apk",
+        "size": 49893320,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-arm64.apk",
+        "sha256": "691d481b8d6737070501470db54590cee123d3730170466b35f1615f61a8d5ce"
+      },
+      {
+        "platform": "android",
+        "arch": "armv7",
+        "kind": "apk",
+        "name": "FlClash-0.9.7-android-armv7.apk",
+        "size": 47507360,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-armv7.apk",
+        "sha256": "300d5e708d938d876e77ee4074c222428b4522550ed0cb7979a632b976d8c5ec"
+      },
+      {
+        "platform": "windows",
+        "arch": "amd64",
+        "kind": "portable",
+        "name": "FlClash-0.9.7-windows-amd64-portable.zip",
+        "size": 58399361,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64-portable.zip",
+        "sha256": "701ecf2e6e26b3eb703f1adc32283a72319a1f7b1a24f49857794c94a667edad"
+      },
+      {
+        "platform": "windows",
+        "arch": "amd64",
+        "kind": "setup",
+        "name": "FlClash-0.9.7-windows-amd64-setup.exe",
+        "size": 38246079,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64-setup.exe",
+        "sha256": "b7049d04a152ab7b0d8649eacf803b3ea4f8257c7417828e0506f33322c4efa0"
+      },
+      {
+        "platform": "windows",
+        "arch": "arm64",
+        "kind": "portable",
+        "name": "FlClash-0.9.7-windows-arm64-portable.zip",
+        "size": 55420581,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-arm64-portable.zip",
+        "sha256": "893e1340450c64c6a9a09e25817e1fd4dbf1f2ac9d8b57559913abea644f261d"
+      },
+      {
+        "platform": "windows",
+        "arch": "arm64",
+        "kind": "setup",
+        "name": "FlClash-0.9.7-windows-arm64-setup.exe",
+        "size": 35783700,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-arm64-setup.exe",
+        "sha256": "4036df01d265d3446d492485455fac284cc8ba80aad5e5ae8a033de981406b6d"
+      },
+      {
+        "platform": "macos",
+        "arch": "amd64",
+        "kind": "dmg",
+        "name": "FlClash-0.9.7-macos-amd64.dmg",
+        "size": 49920166,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-amd64.dmg",
+        "sha256": "b7cf75e422c5605ada6684858513569447968ee8c4623a4b5a0867fd2582712b"
+      },
+      {
+        "platform": "macos",
+        "arch": "arm64",
+        "kind": "dmg",
+        "name": "FlClash-0.9.7-macos-arm64.dmg",
+        "size": 46557472,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-arm64.dmg",
+        "sha256": "d7af796411493b5dbdd0771d48d7eb83bb2677da3470134a8255a466c889a498"
+      },
+      {
+        "platform": "linux",
+        "arch": "amd64",
+        "kind": "appimage",
+        "name": "FlClash-0.9.7-linux-amd64.AppImage",
+        "size": 58590400,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.AppImage",
+        "sha256": "d1aebb78ad5048439cd6a7db1cbe7db3bd1c472f37d2e792b8d43692db25711b"
+      },
+      {
+        "platform": "linux",
+        "arch": "amd64",
+        "kind": "deb",
+        "name": "FlClash-0.9.7-linux-amd64.deb",
+        "size": 35560296,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.deb",
+        "sha256": "e4a6f40e77fd4d8653c98675012f2290602e8af73bde0f6e3750c62de740a999"
+      },
+      {
+        "platform": "linux",
+        "arch": "amd64",
+        "kind": "rpm",
+        "name": "FlClash-0.9.7-linux-amd64.rpm",
+        "size": 49879079,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.rpm",
+        "sha256": "3c011d84d799c746cb03e75124a49f8730f2cb59eb2a854c5151c0e3b775fb2a"
+      },
+      {
+        "platform": "linux",
+        "arch": "arm64",
+        "kind": "appimage",
+        "name": "FlClash-0.9.7-linux-arm64.AppImage",
+        "size": 56508800,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-arm64.AppImage",
+        "sha256": "408350b6f6961eca08686e94c16c9f68a7ae1b222e1a950385cf90d7eddd0d8c"
+      },
+      {
+        "platform": "linux",
+        "arch": "arm64",
+        "kind": "deb",
+        "name": "FlClash-0.9.7-linux-arm64.deb",
+        "size": 32501900,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-arm64.deb",
+        "sha256": "36b2aae18cb75281251a520d6c528b2d6159a7044d1bb6153c8e5ba7a6130673"
+      },
+      {
+        "platform": "linux",
+        "arch": "arm64",
+        "kind": "rpm",
+        "name": "FlClash-0.9.7-linux-arm64.rpm",
+        "size": 48006752,
+        "url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-arm64.rpm",
+        "sha256": "0da878f2ed76b1e19cf2dd356b7310c9dc03bc25f1a7abdf5207950707e3f05e"
+      }
+    ],
+    "otherAssets": [
+      {
+        "name": "manifest.json",
+        "size": 5313
+      }
+    ]
+  },
+  "prerelease": null,
+  "history": [
+    {
+      "tag": "v0.9.7",
+      "version": "0.9.7",
+      "channel": "stable",
+      "publishedAt": "2026-12-20T19:27:15Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.7",
+      "assetCount": 17
+    },
+    {
+      "tag": "v0.9.6",
+      "version": "0.9.6",
+      "channel": "stable",
+      "publishedAt": "2026-12-15T10:39:25Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.6",
+      "assetCount": 17
+    },
+    {
+      "tag": "v0.9.5",
+      "version": "0.9.5",
+      "channel": "stable",
+      "publishedAt": "2026-11-26T08:31:49Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.5",
+      "assetCount": 23
+    },
+    {
+      "tag": "v0.9.5-rs.2+1",
+      "version": "0.9.5-rs.2+1",
+      "channel": "prerelease",
+      "publishedAt": "2026-11-25T12:24:03Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.5-rs.2%2B1",
+      "assetCount": 17
+    },
+    {
+      "tag": "v0.9.5-rs.1",
+      "version": "0.9.5-rs.1",
+      "channel": "prerelease",
+      "publishedAt": "2026-11-23T10:07:36Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.5-rs.1",
+      "assetCount": 17
+    },
+    {
+      "tag": "v0.9.4",
+      "version": "0.9.4",
+      "channel": "stable",
+      "publishedAt": "2026-11-19T07:31:00Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.4",
+      "assetCount": 21
+    },
+    {
+      "tag": "v0.9.3",
+      "version": "0.9.3",
+      "channel": "stable",
+      "publishedAt": "2026-11-04T07:54:38Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.3",
+      "assetCount": 16
+    },
+    {
+      "tag": "v0.9.2",
+      "version": "0.9.2",
+      "channel": "stable",
+      "publishedAt": "2026-10-24T06:18:34Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.2",
+      "assetCount": 16
+    },
+    {
+      "tag": "v0.9.1",
+      "version": "0.9.1",
+      "channel": "stable",
+      "publishedAt": "2026-10-17T10:24:48Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.1",
+      "assetCount": 16
+    },
+    {
+      "tag": "v0.9.0",
+      "version": "0.9.0",
+      "channel": "stable",
+      "publishedAt": "2026-10-14T01:56:11Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.9.0",
+      "assetCount": 16
+    },
+    {
+      "tag": "v0.8.99",
+      "version": "0.8.99",
+      "channel": "stable",
+      "publishedAt": "2026-10-03T11:32:37Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.99",
+      "assetCount": 16
+    },
+    {
+      "tag": "v0.8.98",
+      "version": "0.8.98",
+      "channel": "stable",
+      "publishedAt": "2026-09-14T03:20:30Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.98",
+      "assetCount": 16
+    },
+    {
+      "tag": "v0.8.97",
+      "version": "0.8.97",
+      "channel": "stable",
+      "publishedAt": "2026-09-10T06:12:43Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.97",
+      "assetCount": 16
+    },
+    {
+      "tag": "v0.8.96",
+      "version": "0.8.96",
+      "channel": "stable",
+      "publishedAt": "2026-08-17T07:30:21Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.96",
+      "assetCount": 14
+    },
+    {
+      "tag": "v0.8.95",
+      "version": "0.8.95",
+      "channel": "stable",
+      "publishedAt": "2026-08-14T07:08:34Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.95",
+      "assetCount": 14
+    },
+    {
+      "tag": "v0.8.94",
+      "version": "0.8.94",
+      "channel": "stable",
+      "publishedAt": "2026-07-11T12:36:15Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.94",
+      "assetCount": 14
+    },
+    {
+      "tag": "v0.8.93",
+      "version": "0.8.93",
+      "channel": "stable",
+      "publishedAt": "2026-05-29T06:56:11Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.93",
+      "assetCount": 14
+    },
+    {
+      "tag": "v0.8.92",
+      "version": "0.8.92",
+      "channel": "stable",
+      "publishedAt": "2026-02-02T02:38:52Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.92",
+      "assetCount": 22
+    },
+    {
+      "tag": "v0.8.91",
+      "version": "0.8.91",
+      "channel": "stable",
+      "publishedAt": "2025-12-12T06:52:59Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.91",
+      "assetCount": 22
+    },
+    {
+      "tag": "v0.8.90",
+      "version": "0.8.90",
+      "channel": "stable",
+      "publishedAt": "2025-10-08T08:42:19Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.90",
+      "assetCount": 22
+    },
+    {
+      "tag": "v0.8.89",
+      "version": "0.8.89",
+      "channel": "stable",
+      "publishedAt": "2025-09-27T07:32:29Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.89",
+      "assetCount": 22
+    },
+    {
+      "tag": "v0.8.88",
+      "version": "0.8.88",
+      "channel": "stable",
+      "publishedAt": "2025-09-23T07:45:25Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.88",
+      "assetCount": 26
+    },
+    {
+      "tag": "v0.8.87",
+      "version": "0.8.87",
+      "channel": "stable",
+      "publishedAt": "2025-07-29T02:58:21Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.87",
+      "assetCount": 26
+    },
+    {
+      "tag": "v0.8.86",
+      "version": "0.8.86",
+      "channel": "stable",
+      "publishedAt": "2025-06-15T10:59:57Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.86",
+      "assetCount": 26
+    },
+    {
+      "tag": "v0.8.85",
+      "version": "0.8.85",
+      "channel": "stable",
+      "publishedAt": "2025-06-07T16:09:18Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.85",
+      "assetCount": 26
+    },
+    {
+      "tag": "v0.8.84",
+      "version": "0.8.84",
+      "channel": "stable",
+      "publishedAt": "2025-05-01T14:24:22Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.84",
+      "assetCount": 26
+    },
+    {
+      "tag": "v0.8.83",
+      "version": "0.8.83",
+      "channel": "stable",
+      "publishedAt": "2025-04-30T16:21:12Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.83",
+      "assetCount": 26
+    },
+    {
+      "tag": "v0.8.82",
+      "version": "0.8.82",
+      "channel": "stable",
+      "publishedAt": "2025-04-18T09:10:02Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.82",
+      "assetCount": 13
+    },
+    {
+      "tag": "v0.8.81",
+      "version": "0.8.81",
+      "channel": "stable",
+      "publishedAt": "2025-04-08T07:56:33Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.81",
+      "assetCount": 10
+    },
+    {
+      "tag": "v0.8.80",
+      "version": "0.8.80",
+      "channel": "stable",
+      "publishedAt": "2025-03-10T10:54:21Z",
+      "releaseUrl": "https://github.com/concord-net/FlClash/releases/tag/v0.8.80",
+      "assetCount": 10
+    }
+  ]
+}
