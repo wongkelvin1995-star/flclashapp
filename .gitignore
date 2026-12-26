@@ -3,6 +3,8 @@ dist/
 .astro/
 .wrangler/
 reports/
+# 内部资料只留在本地；前导斜杠不能省，否则会连 src/content/docs/ 一起忽略
+/docs/
 *.log
 
 # 环境变量与密钥：不要提交

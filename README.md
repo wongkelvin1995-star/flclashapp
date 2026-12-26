@@ -48,7 +48,6 @@ src/
 public/                     robots.txt、_headers、_redirects、图标、OG 图、浏览器端 JS
 scripts/                    更新发布快照、SEO/链接自检、IndexNow、OG 生成
 tests/                      单元与一致性测试
-docs/                       SEO 计划、关键词映射、来源登记、上线步骤、审计记录
 ```
 
 ## 更新版本信息
@@ -90,10 +89,10 @@ npm run providers:import -- "C:\路径\机场资料库_前20家_YYYY-MM-DD.md"
 
 1. 在 `src/content/docs/` 下新建 `.md`，文件位置要与 `path` 对应（测试会校验）。
 2. 填完整 frontmatter：标题、H1、描述、主关键词（全站唯一）、适用平台与版本、读者目标、来源、相关页面。
-3. 同步更新 `docs/KEYWORD-MAP.md`；需要入口的话在 `src/config/site.ts` 的页脚或相关页面中加链接（孤立页面会被 `check:links` 判为错误）。
+3. 需要入口的话在 `src/config/site.ts` 的页脚或相关页面中加链接（孤立页面会被 `check:links` 判为错误）。
 4. `npm run verify`。
 
-写作约束见 `docs/SEO-PLAN.md`：只写能在上游资料中核对的内容，引用应用内提示时使用原文，未核验的事项直接说明。
+写作约束：只写能在上游资料中核对的内容，引用应用内提示时使用原文，未核验的事项直接说明。
 
 ## 环境变量
 
@@ -116,12 +115,4 @@ npm run providers:import -- "C:\路径\机场资料库_前20家_YYYY-MM-DD.md"
 | Node 版本 | 环境变量 `NODE_VERSION=22.23.4`（或更高） |
 | 包管理器 | npm（根据 `package-lock.json` 自动识别） |
 
-`public/_headers` 与 `public/_redirects` 会随构建输出，由 Cloudflare Pages 解析。完整的上线、Bing 验证与 IndexNow 步骤见 [docs/BING-LAUNCH.md](docs/BING-LAUNCH.md)。
-
-## 文档
-
-- [docs/SEO-PLAN.md](docs/SEO-PLAN.md)：定位、内容标准与维护节奏
-- [docs/KEYWORD-MAP.md](docs/KEYWORD-MAP.md)：关键词与页面映射（含未发布的 P2 计划）
-- [docs/SOURCE-REGISTER.md](docs/SOURCE-REGISTER.md)：上游资料核验登记
-- [docs/BING-LAUNCH.md](docs/BING-LAUNCH.md)：部署、Bing 与 IndexNow 上线步骤，上线后监控计划
-- [docs/SEO-AUDIT.md](docs/SEO-AUDIT.md)：实际执行的验收与测试记录
+`public/_headers` 与 `public/_redirects` 会随构建输出，由 Cloudflare Pages 解析。
