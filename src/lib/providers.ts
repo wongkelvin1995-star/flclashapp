@@ -1,6 +1,7 @@
 // 机场推荐数据。字段来自站长提供的资料库（scripts/import-providers.mjs 生成），点评来自 provider-notes.json。
 import data from '@/data/providers.json';
 import notes from '@/data/provider-notes.json';
+import { lowestOffers } from '@/lib/offers.mjs';
 
 export interface Plan {
   name: string;
@@ -67,19 +68,7 @@ export const providers: Provider[] = (data.providers as unknown as Omit<Provider
   if (!n) throw new Error(`provider-notes.json 缺少「${p.name}」的点评`);
   const entry = p.plans.find((x) => !x.limited);
   if (!entry) throw new Error(`${p.name} 没有常规周期套餐`);
-  const regular = p.plans.filter((x) => !x.limited);
-  const cheapest = (list: Offer[]): Offer => {
-    const best = [...list].sort((a, b) => Number(a.price) - Number(b.price))[0];
-    if (!best) throw new Error(`${p.name} 没有可用的价格`);
-    return best;
-  };
-  const minMonthly = cheapest(regular.map((x) => ({ price: x.monthly, plan: x.name, data: x.data })));
-  const small = p.yearlySmall.map((line) => {
-    const m = /^(.+?)：(\d[\d.]* ?(?:GB|TB))\/月，¥([\d.]+)\/年/.exec(line);
-    if (!m) throw new Error(`${p.name}：无法识别年付小包「${line}」`);
-    return { price: m[3]!, plan: m[1]!, data: m[2]! };
-  });
-  const minYearly = cheapest([...regular.flatMap((x) => (x.yearly ? [{ price: x.yearly, plan: x.name, data: x.data }] : [])), ...small]);
+  const { minMonthly, minYearly } = lowestOffers(p);
   const nodeCount = /([\d]+\+? ?个节点)/.exec(p.regions)?.[1]?.replace(/(\d\+?) ?个/, '$1 个') ?? '';
   return { ...p, slug: n.slug, lineShort: n.line, take: n.take, intro: n.intro, caution: n.caution, entry, minMonthly, minYearly, nodeCount };
 });

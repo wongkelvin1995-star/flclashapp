@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "test": "node --test \"tests/*.test.mjs\"",
     "releases:update": "node scripts/update-releases.mjs",
+    "readme": "node scripts/build-readme.mjs",
     "providers:import": "node scripts/import-providers.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:links": "node scripts/check-links.mjs",

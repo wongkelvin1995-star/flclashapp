@@ -5,6 +5,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classifyAsset, tagToFileVersion } from '../scripts/lib/classify.mjs';
+import { renderReadme } from '../scripts/build-readme.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DOCS = join(ROOT, 'src/content/docs');
@@ -110,6 +111,11 @@ test('机场资料：字段完整、点评一一对应、链接为 HTTPS', async
     assert.ok(p.plans.length > 0 && p.plans.every((x) => Number(x.monthly) > 0 && x.dataGB > 0), p.name);
     assert.ok(notes[p.name].take && notes[p.name].intro && notes[p.name].caution, `${p.name} 必须同时有点评、介绍与不足`);
   });
+});
+
+test('README 的下载表与机场表和数据一致', async () => {
+  const now = (await readFile(join(ROOT, 'README.md'), 'utf8')).replace(/\r\n/g, '\n');
+  assert.equal(now, await renderReadme(), 'README 已过期，请运行 npm run readme');
 });
 
 test('人工版本摘要只对应快照历史中真实存在的标签', async () => {
